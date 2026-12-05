@@ -1,0 +1,26 @@
+/* The editor keeps track and performance-bank navigation in reach. */
+.editor-navigation{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:7px;padding-bottom:7px;border-bottom:1px solid #7b906a66}
+.editor-track-nav,.editor-bank-nav,.editor-bank-nav>div{display:flex;align-items:center;gap:6px}
+.editor-navigation span{font:8px var(--label);letter-spacing:.7px;color:#526949;margin-right:4px}
+.editor-navigation output{font:12px var(--mono);min-width:24px;text-align:center;color:#4c653d}
+.editor-navigation .small-button{height:24px;min-width:30px;padding:4px 9px;font-size:9px}
+.editor-navigation button[aria-pressed=true]{background:linear-gradient(#edcf98,#dcb77d);border-color:#a88b60;color:#56432c}
+.editor-view .editor-group{padding:5px 0}.editor-view .editor-groups{gap:5px}
+@media(max-width:800px){.editor-navigation{margin-bottom:5px;padding-bottom:5px}.editor-navigation .small-button{height:22px;min-width:28px;font-size:8px}.editor-view .editor-group{padding:4px 0}.editor-view .editor-groups{gap:4px}}
+@media(max-width:560px){.editor-navigation{gap:8px;margin-bottom:5px;padding-bottom:5px}.editor-track-nav,.editor-bank-nav,.editor-bank-nav>div{gap:4px}.editor-navigation span{font-size:6px;letter-spacing:.2px;margin-right:0}.editor-navigation output{font-size:9px;min-width:19px}.editor-navigation .small-button{height:23px;min-width:24px;padding:3px 6px;font-size:8px}.editor-view .editor-group{padding:3px 0}.editor-view .editor-groups{gap:3px}.editor-view .kit-pad-head{margin-top:9px}}
+@media(max-width:560px) and (max-height:800px){.editor-view .editor-group{padding:2px 0}.editor-view .editor-groups{gap:2px}}
+@media(max-width:560px) and (max-height:700px){.editor-navigation{padding-bottom:4px;margin-bottom:4px}.editor-navigation .small-button{height:21px;min-width:23px}.editor-view .editor-group{padding:1px 0}.editor-view .editor-groups{gap:1px}.editor-view .editor-help{margin-top:2px}}
+@media(max-width:560px) and (max-height:600px){.editor-navigation{padding-bottom:3px;margin-bottom:3px;gap:5px}.editor-navigation span{font-size:5px}.editor-navigation .small-button{height:20px;min-width:21px;font-size:7px;padding:2px 5px}.editor-track-nav,.editor-bank-nav,.editor-bank-nav>div{gap:3px}.editor-view .editor-knobs .knob{width:18px;height:18px}.editor-view .editor-group{padding:1px 0}.editor-view .editor-groups{gap:1px}}
+.sound-file[data-kind=factory-folder] .file-name{color:#4c653d}
+/* Keep the added navigation inside the existing one-screen editor. */
+.editor-view .editor-group{padding:2px 0}
+@media(max-width:800px){.editor-view .editor-group{padding:2px 0}}
+@media(max-width:560px) and (max-height:800px){.editor-view .editor-group{padding:0}.editor-view .editor-groups{gap:1px}.editor-view .editor-knobs .control{gap:1px}}
+@media(max-width:560px) and (max-height:700px){.editor-view .editor-knobs .control{gap:0}.editor-view .editor-help{display:none}}
+/* Folders expand in place; sibling folders remain in the tree. */
+#soundGrid .sound-file{padding-left:calc(10px + var(--depth,0)*16px)}
+.sound-file .file-source{overflow:hidden;text-overflow:ellipsis}
+.sound-file[aria-expanded] .file-symbol{color:#4b6837;opacity:1;font-size:14px}
+.sound-file[aria-expanded=true] .file-name{font-weight:600}
+
+@media(max-width:560px){#soundGrid .sound-file{padding-left:calc(7px + var(--depth,0)*12px)}.browser-bottom .browse-hint{flex-basis:100%;font-size:6px;line-height:1.5}}

@@ -1,0 +1,36 @@
+/* Five transport keys share their size; the empty slot separates automation. */
+.device{--transport-key-width:69px;--transport-key-height:53px;--transport-key-gap:12px}
+.device>.transport{gap:var(--transport-key-gap)}
+.transport-keys{display:flex;align-items:center;gap:var(--transport-key-gap);min-width:0}
+.transport-spacer{width:var(--transport-key-width);flex:none}
+.transport-keys>.transport-button{width:var(--transport-key-width);height:var(--transport-key-height);min-width:0;flex:none;padding:2px}
+.auto-record i{color:#b78b43}
+.auto-record[aria-pressed=true] i{color:#805025}
+.auto-record.writing i{color:#fff3d8}
+@media(max-width:800px){.device{--transport-key-width:58px;--transport-key-height:48px;--transport-key-gap:9px}}
+@media(max-width:600px){
+ .device{--transport-key-height:45px;--transport-key-gap:7px;--transport-row:calc(var(--transport-key-height) + 23px)}
+ .device>.transport{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:var(--transport-key-height) 18px;gap:3px;padding:0}
+ .transport-keys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--transport-key-gap);height:100%}
+ .transport-keys>.transport-button,.transport-spacer{width:100%;height:var(--transport-key-height)}
+ .transport-keys>.transport-button span{font-size:6px;letter-spacing:.2px}
+ .device .transport-utils{display:flex!important;flex-wrap:nowrap;gap:5px!important;max-width:none!important;margin-left:auto;height:18px}
+ .device .transport-utils .small-button{padding:3px 6px!important;min-height:18px;font-size:6px!important;line-height:1}
+}
+@media(max-width:600px) and (max-height:700px){.device{--transport-key-height:40px}}
+@media(max-width:560px) and (min-height:601px) and (max-height:800px){
+ .device.editor-view{gap:5px}
+ .editor-view .editor-group{padding-top:1px;padding-bottom:1px}
+ .editor-view .editor-envelopes{margin-top:3px;margin-bottom:3px}
+ .editor-view .envelope-card svg{height:30px}
+}
+@media(max-width:600px) and (max-height:600px){.device{--transport-key-height:33px;--transport-key-gap:6px}.transport-keys>.transport-button span{font-size:5px}}
+@media(max-width:600px) and (max-height:600px){
+ .device.notes-view{--brand-row:24px;gap:4px;padding-top:14px;padding-bottom:10px}
+ .device.notes-view>.brandbar{padding-bottom:0}
+ .device.notes-view .brand h1:before{height:22px}
+ .device.notes-view .piano-header{padding-top:3px;padding-bottom:3px}
+ #pianoWorkspace #rollNav{padding-top:3px;padding-bottom:3px}
+ .device.notes-view .piano-status{min-height:18px;padding-top:3px;padding-bottom:3px}
+}
+@media(max-height:600px) and (min-width:601px){.device.notes-view{--transport-key-width:48px;--transport-key-height:33px;--transport-key-gap:9px}}

@@ -1,0 +1,41 @@
+const ENVELOPE_NS='http://www.w3.org/2000/svg';
+const envTimeX=n=>Math.log1p(n)/Math.log1p(10000);
+const envXTime=n=>Math.round(Math.expm1(clamp(n,0,1)*Math.log1p(10000)));
+const envelopeCards=[];let envelopeDrag=null;
+function svgNode(tag,attrs){const n=document.createElementNS(ENVELOPE_NS,tag);for(const [k,v]of Object.entries(attrs||{}))n.setAttribute(k,v);return n}
+function changeEnvelope(kind,key,value,undo=true){editGuard(()=>{if(undo)rememberUndo();activateDesign(editPatch(true))[kind][key]=Math.round(clamp(value,0,key==='sustain'?1000:10000));changed();prepareSound()})}
+for(const kind of ['amp','filter']){
+ const card=el('section','envelope-card'),title=el('h2','',kind==='amp'?'VOLUME ENVELOPE':'FILTER ENVELOPE'),svg=svgNode('svg',{viewBox:'0 0 220 62',preserveAspectRatio:'none','aria-label':title.textContent}),grid=svgNode('path',{d:'M8 52H212M8 30H212','class':'envelope-grid'}),path=svgNode('path',{'class':'envelope-curve'}),fields=el('div','envelope-values'),inputs={},handles={};card.dataset.envelope=kind;svg.append(grid,path);
+ for(const [key,short]of [['attack','A ms'],['decay','D ms'],['sustain','S %'],['release','R ms']]){
+  const label=el('label','',short),input=el('input');input.type='number';input.min=0;input.max=key==='sustain'?100:10000;input.step=key==='sustain'?1:10;input.setAttribute('aria-label',(kind==='amp'?'Volume':'Filter')+' '+key+(key==='sustain'?' percent':' milliseconds'));input.onchange=()=>{if(input.value.trim()&&Number.isFinite(+input.value))changeEnvelope(kind,key,+input.value*(key==='sustain'?10:1));input.blur();requestRender()};label.append(input);fields.append(label);inputs[key]=input;
+  const handle=svgNode('circle',{r:4,tabindex:0,role:'slider','aria-label':(kind==='amp'?'Volume':'Filter')+' '+key});handle.dataset.stage=key;handles[key]=handle;svg.append(handle);
+  handle.addEventListener('pointerdown',e=>{if(e.button||S.preview)return;e.preventDefault();handle.setPointerCapture(e.pointerId);rememberUndo();envelopeDrag={pointer:e.pointerId,kind,key,svg}});
+  handle.addEventListener('pointermove',e=>{if(envelopeDrag?.pointer!==e.pointerId)return;const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*220,y=(e.clientY-r.top)/r.height*62;changeEnvelope(kind,key,key==='sustain'?(52-y)/44*1000:envXTime((x-({attack:16,decay:80,release:164})[key])/40),false)});
+  for(const type of ['pointerup','pointercancel'])handle.addEventListener(type,()=>envelopeDrag=null);
+  handle.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(e.key))return;e.preventDefault();e.stopPropagation();const env=patchDesign(editPatch())[kind],max=key==='sustain'?1000:10000,delta=(key==='sustain'?10:e.shiftKey?10:50)*(['ArrowLeft','ArrowDown'].includes(e.key)?-1:1);changeEnvelope(kind,key,e.key==='Home'?0:e.key==='End'?max:env[key]+delta)});
+ }
+ card.append(title,svg,fields);$('editorEnvelopePanel').append(card);envelopeCards.push({kind,svg,path,inputs,handles});
+}
+function renderEnvelopes(show){
+ $('editorEnvelopePanel').hidden=!show;if(!show)return;const design=patchDesign(editPatch());
+ for(const card of envelopeCards){const e=design[card.kind],a=16+envTimeX(e.attack)*40,d=80+envTimeX(e.decay)*40,s=52-e.sustain/1000*44,r=164+envTimeX(e.release)*40;card.path.setAttribute('d',`M8 52L${a} 8L${d} ${s}L154 ${s}L${r} 52`);
+  for(const [key,h]of Object.entries(card.handles)){h.setAttribute('cx',({attack:a,decay:d,sustain:154,release:r})[key]);h.setAttribute('cy',key==='attack'?8:key==='release'?52:s);h.setAttribute('aria-valuemin',0);h.setAttribute('aria-valuemax',key==='sustain'?100:10000);h.setAttribute('aria-valuenow',key==='sustain'?e[key]/10:e[key]);h.setAttribute('aria-valuetext',key==='sustain'?percent(e[key]):e[key]+' milliseconds');h.setAttribute('aria-disabled',!!S.preview);const input=card.inputs[key];if(document.activeElement!==input)input.value=key==='sustain'?rollNumber(e[key]/10):e[key];input.disabled=!!S.preview}
+ }
+}
+const sourceNames={off:'—',velocity:'VELOCITY',lfo:'LFO',amp:'VOLUME ENV',filter:'FILTER ENV'},targetNames={cutoff:'CUTOFF',pitch:'PITCH',mix:'OSC 2 LEVEL',fm:'FM INDEX',pan:'PAN',drive:'DRIVE'};
+const routeControls=[];let modulationStructure='',modulationKnobs=[];
+for(let n=0;n<4;n++){
+ const row=el('div','modulation-route'),source=el('select'),target=el('select'),amount=el('input'),value=el('output');for(const id of MOD_SOURCES){const o=el('option','',sourceNames[id]);o.value=id;source.append(o)}for(const id of MOD_TARGETS){const o=el('option','',targetNames[id]);o.value=id;target.append(o)}source.setAttribute('aria-label','Modulation '+(n+1)+' source');target.setAttribute('aria-label','Modulation '+(n+1)+' destination');amount.type='range';amount.min=-100;amount.max=100;amount.step=1;amount.setAttribute('aria-label','Modulation '+(n+1)+' amount');
+ const change=(key,v)=>editGuard(()=>{if(key!=='amount')rememberUndo();activateDesign(editPatch(true)).routes[n][key]=v;changed();prepareSound()});source.onchange=()=>{change('source',source.value);source.blur()};target.onchange=()=>{change('target',target.value);target.blur()};amount.onpointerdown=()=>{if(!S.preview)rememberUndo()};amount.onkeydown=e=>{if(!S.preview&&['ArrowLeft','ArrowRight','Home','End'].includes(e.key)&&!e.repeat)rememberUndo()};amount.oninput=()=>change('amount',1000+Number(amount.value)*10);const depth=el('div','route-depth');depth.append(amount,value);row.append(source,target,depth);$('modulationRoutes').append(row);routeControls.push({source,target,amount,value});
+}
+function modulationExtras(){
+ const p=editPatch(),d=patchDesign(p),change=(key)=>v=>editGuard(()=>{activateDesign(editPatch(true));editPatch(true).extra[key]=v;changed();prepareSound()});
+ const extra=(key,label,max=1000,format=percent)=>setting(label,p.extra[key],0,max,change(key),format),groups=[{name:'LFO / TONE',params:[extra('lfoRate','LFO RATE',1000,v=>(.05+(v/1000)**2*18).toFixed(2)+'Hz'),setting('LFO WAVE',d.lfoWave,0,3,v=>editGuard(()=>{activateDesign(editPatch(true)).lfoWave=v;changed()}),v=>['SINE','TRIANGLE','SQUARE','SAW'][v]),extra('noise','NOISE'),drumEngine(p)?(['kick','tom'].includes(p.engine)?extra('filterEnv','PITCH ENV'):extra('pan','VOICE PAN')):extra('sub','SUB LEVEL')]}];
+ groups.push(p.engine==='fm'||p.engine==='perc'?{name:'FM / OUTPUT',params:[extra('fmRatio','FM RATIO',800,v=>(v/100).toFixed(2)),extra('fmIndex','FM INDEX'),extra('fmFeedback','HARMONICS'),extra('gain','GAIN')]}:{name:'FILTER / OUTPUT',params:[extra('keyTrack','KEY TRACK'),extra('gain','GAIN'),...(!drumEngine(p)?[extra('pan','VOICE PAN')]:[])]});return groups;
+}
+function renderModulation(){
+ const p=editPatch();if(!p){$('modulationDialog').close();return}const d=patchDesign(p);$('modulationTarget').textContent=(S.scope==='pad'?'PAD '+String.fromCharCode(65+memory().bank)+String(memory().pad+1).padStart(2,'0'):'INSTRUMENT')+' · '+p.name;
+ routeControls.forEach((c,n)=>{const r=d.routes[n];c.source.value=r.source;c.target.value=r.target;c.source.disabled=!!S.preview;c.target.disabled=c.amount.disabled=!!S.preview||r.source==='off';c.amount.value=(r.amount-1000)/10;c.value.textContent=(r.amount>=1000?'+':'')+Math.round((r.amount-1000)/10)+'%';for(const o of c.target.options)o.disabled=(drumEngine(p)&&o.value==='mix')||(!['fm','perc'].includes(p.engine)&&o.value==='fm')});
+ const groups=modulationExtras(),key=JSON.stringify(groups.map(g=>[g.name,g.params.map(p=>p.label)]));if(key!==modulationStructure){modulationStructure=key;modulationKnobs=[];$('modulationExtras').replaceChildren();groups.forEach((g,gi)=>{const section=el('section','editor-group'),row=el('div','editor-knobs');section.append(el('h2','',g.name));g.params.forEach((p,n)=>{const control=el('div','control'),knob=el('div','knob'),info=el('div','control-info'),label=el('span'),value=el('output');knob.role='slider';knob.tabIndex=0;knob.append(el('i'));info.append(label,value);control.append(knob,info);row.append(control);bindKnob(knob,()=>modulationExtras()[gi].params[n]);modulationKnobs.push({knob,label,value,gi,n})});section.append(row);$('modulationExtras').append(section)})}for(const k of modulationKnobs)updateKnob(k,groups[k.gi].params[k.n]);
+}
+$('openModulation').onclick=()=>{renderModulation();$('modulationDialog').showModal()};$('closeModulation').onclick=()=>$('modulationDialog').close();

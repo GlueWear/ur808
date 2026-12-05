@@ -1,0 +1,56 @@
+/* The four names share one type scale, column and row height. */
+.device{--display-indent:68px}
+.screen{--register-size:17px;grid-template-rows:repeat(4,minmax(0,1fr)) var(--bottom-height)}
+.song-register.lcd-status{display:grid;grid-template-columns:100px minmax(0,1fr) auto;gap:14px;min-height:0;flex:none}
+.screen .register-name,.song-register #songTitle{font:var(--register-size)/1.15 var(--mono);letter-spacing:0;max-width:100%;min-width:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lcd-song-details{display:flex;align-items:center;justify-content:flex-end;gap:9px;min-width:0}
+.lcd-song-details #position{margin-left:0}
+.softkeys{margin-left:var(--display-indent);padding-left:0;padding-right:0}
+.view-nav{margin-left:var(--display-indent)}
+.track-commands{position:relative}.track-commands>span{position:absolute;right:calc(100% + 9px);margin:0}
+.bar-controls{position:absolute;right:0;width:100%;height:var(--view-key-height);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;transform:translateY(calc(var(--view-key-height)/2 - 1px))}
+.view-selectors .bar-controls button{position:static;transform:none;width:100%;height:var(--view-key-height);min-width:0;padding:0;font:10px/1 var(--mono);letter-spacing:0}
+.view-selectors .bar-controls button:active{transform:translateY(1px)}
+.inline-name-input{width:100%;min-width:0;box-sizing:border-box;cursor:text;appearance:none;border:0;border-radius:0;border-bottom:1px solid currentColor;background:transparent;color:inherit;padding:0;margin:0;outline:none}
+.screen .inline-name-input{color:#294621;background:#e2efc233;box-shadow:0 1px #46603866;text-overflow:clip}
+.workspace .inline-name-input,.list-row .inline-name-input{font:inherit;color:#3c5832;background:#e1e9ca99;border-bottom:1px solid #6b8555;text-overflow:clip}
+.workspace .inline-name-input.name-button,.list-row .inline-name-input.name-button{font:17px var(--label)}
+.inline-name-input:focus-visible{outline:1px solid #4d7140;outline-offset:1px}
+@media(max-width:800px){.device{--display-indent:58px}.screen{--register-size:16px}.song-register.lcd-status{grid-template-columns:85px minmax(0,1fr) auto;gap:10px}.lcd-song-details{gap:7px}}
+@media(max-width:560px){.device{--display-indent:42px}.screen{--register-size:11px}.song-register.lcd-status{grid-template-columns:45px minmax(0,1fr) auto;gap:4px}.lcd-song-details{gap:4px}.view-selectors .bar-controls button{font-size:7px}.track-commands>span{right:calc(100% + 7px)}.workspace .inline-name-input.name-button,.list-row .inline-name-input.name-button{font-size:16px}}
+@media(max-height:700px) and (max-width:560px){.screen{--register-size:10px}.song-register.lcd-status{grid-template-columns:42px minmax(0,1fr) auto;gap:3px}}
+@media(max-height:600px) and (max-width:560px){.screen{--register-size:9px}.song-register.lcd-status{grid-template-columns:39px minmax(0,1fr) auto}.lcd-song-details{gap:3px}.view-selectors .bar-controls button{font-size:6px}}
+
+/* Optical alignment with LCD glyphs; keep the bar pair close to Piano Roll. */
+.view-selectors>button{transform:translateY(calc(-50% - 2px))}
+.view-selectors>button:active{transform:translateY(calc(-50% - 1px))}
+/* Every side key, including the bar pair, uses the same face and row gap. */
+.view-selectors>button,.view-selectors .bar-controls button{height:var(--view-key-height);min-height:0;max-height:var(--view-key-height);padding:0;display:flex;align-items:center;justify-content:center;line-height:1}
+.view-selectors .bar-controls{transform:none}
+
+/* Natural lowercase lettering and a single-line hardware designation. */
+.brand h1{display:flex;align-items:baseline;white-space:nowrap}
+.brand h1:before{flex:none;align-self:center}
+.brand-wordmark{display:inline-flex;align-items:baseline;font:inherit;letter-spacing:inherit;white-space:nowrap;flex:none}
+.brand-wordmark b{font-weight:inherit}
+.brand h1 .brand-tagline{max-width:none;white-space:nowrap;flex:none}
+
+/* The sequence's meter and bar count stay together at the right of its row. */
+.lcd-sequence-details{display:flex;align-items:center;gap:12px;min-width:0;white-space:nowrap}
+.lcd-meter{display:flex;align-items:center;gap:5px;color:#587148;font:7px var(--mono)}
+.lcd-meter select{min-width:0;max-width:74px;height:22px;padding:1px 3px;border:1px solid #56734077;border-radius:2px;background:#d6e5b944;color:#344f2c;font:12px var(--mono);cursor:pointer}
+.lcd-meter select:disabled{cursor:default;opacity:.7}
+@media(max-width:560px){.lcd-sequence-details{gap:7px}.lcd-meter>span{display:none}.lcd-meter select{height:17px;font-size:10px;padding:0 1px;max-width:56px}}
+@media(max-width:560px) and (max-height:700px){.lcd-meter select{height:15px;font-size:9px}}
+@media(max-width:560px) and (max-height:600px){.lcd-sequence-details{gap:5px}.lcd-meter select{height:14px;font-size:8px}}
+
+/* The loop length sits beside the bar arrows, at a readable LCD size. */
+.screen{--bottom-height:22px}
+.lcd-bottom{min-height:0;align-items:center;padding-top:0}
+.lcd-bottom #context{display:flex;align-items:baseline;gap:6px;min-width:0;max-width:70%}
+.loop-length{font:10px/1 var(--mono);color:#344f2c;flex:none}
+#loopBars{font:700 21px/1 var(--mono);font-variant-numeric:tabular-nums}
+#padContext{overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media(max-width:560px){.screen{--bottom-height:17px}.loop-length{font-size:7px}#loopBars{font-size:16px}.lcd-bottom #context{gap:3px;max-width:72%}.lcd-bottom #hint{max-width:28%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}}
+@media(max-width:560px) and (max-height:700px){.screen{--bottom-height:15px}#loopBars{font-size:14px}}
+@media(max-width:560px) and (max-height:600px){.screen{--bottom-height:14px}#loopBars{font-size:13px}.loop-length{font-size:6px}}

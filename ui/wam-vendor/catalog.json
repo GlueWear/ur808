@@ -1,0 +1,22 @@
+[
+  {
+    "id": "com.sequencerParty.synth101",
+    "name": "Synth-101",
+    "version": "1.0.0",
+    "kind": "instrument",
+    "url": "https://cdn.jsdelivr.net/npm/burns-audio-wam@0.2.54/dist/plugins/synth101/index.js",
+    "hash": "2ee9527cfb835a52651bd93f85db88f8e3cc56cf5c3dfcbee81a6c5437cb24b8",
+    "local": "/apps/ur808/wam/v2/synth101/index.js",
+    "folder": "synth101"
+  },
+  {
+    "id": "com.sequencerParty.simpleDistortion",
+    "name": "Simple Distortion",
+    "version": "1.0.0",
+    "kind": "effect",
+    "url": "https://cdn.jsdelivr.net/npm/burns-audio-wam@0.2.54/dist/plugins/distortion/index.js",
+    "hash": "72ed5bae6e7d762e62c56b54c8e8a34cbd8e2d4e7c2cca23e36ed03c2f638c9f",
+    "local": "/apps/ur808/wam/v1/distortion/index.js",
+    "folder": "distortion"
+  }
+]

@@ -1,0 +1,99 @@
+/* Independent sound controls, with the deeper routing in its own drawer. */
+.editor-view .editor-groups{padding-top:7px;gap:5px}
+.editor-view .editor-group{padding:5px 0;grid-template-columns:92px minmax(0,1fr)}
+.editor-view .editor-knobs .knob{width:35px;height:35px}
+.editor-envelopes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:9px 0 7px}
+.envelope-card{min-width:0;padding:8px 10px;border:1px solid #8da082;border-radius:4px;background:#d6dfc7;box-shadow:inset 0 1px #eff1da}
+.envelope-card h2{font:8px var(--label);letter-spacing:1px;color:#536c46;margin:0 0 3px}
+.envelope-card svg{display:block;width:100%;height:62px;overflow:visible;touch-action:none}
+.envelope-grid{fill:none;stroke:#9caf89;stroke-width:.5;stroke-dasharray:2 3}
+.envelope-curve{fill:none;stroke:#59838f;stroke-width:1.5}
+[data-envelope=filter] .envelope-curve{stroke:#b98044}
+.envelope-card circle{fill:#e9f1d7;stroke:#568192;stroke-width:1.5;cursor:ew-resize;outline:none}
+.envelope-card circle[data-stage=sustain]{cursor:ns-resize}
+[data-envelope=filter] circle{stroke:#b98044}
+.envelope-card circle:hover,.envelope-card circle:focus-visible{fill:#f6c98e;stroke-width:3}
+.envelope-values{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.envelope-values label{font:6px var(--mono);color:#5a7050;display:flex;flex-direction:column;gap:3px}
+.envelope-values input{min-width:0;width:100%;height:23px;font:10px var(--mono);padding:3px 4px;border:1px solid #a0af8b;border-radius:2px;background:#e7ebd6;color:#3e5834;appearance:textfield}
+.envelope-values input::-webkit-inner-spin-button{appearance:none}
+.editor-musical{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;align-items:center;gap:10px;border-top:1px solid #8a9b7866;padding-top:7px}
+.editor-musical .control{min-width:0;gap:6px}.editor-musical .knob{width:35px;height:35px;flex:none;--color:var(--blue)}#designScale{--color:var(--green)}#designFilterType{--color:var(--orange)}
+.editor-musical .control-info{min-width:0}.editor-musical .control-info span{font-size:6px}.editor-musical .control-info output{font-size:11px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.editor-musical .knob[aria-disabled=true]{opacity:.5}
+.editor-musical button{height:27px;font-size:7px;padding:5px 10px}
+#modulationDialog{width:min(640px,calc(100vw - 24px));padding:22px}
+#modulationDialog .drawer-head{margin-bottom:12px}
+#modulationDialog #modulationTarget{display:block;margin-bottom:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.route-heading,.modulation-route{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:12px;align-items:center}
+.route-heading{font:7px var(--label);letter-spacing:.7px;margin-bottom:7px;color:#6b8058}
+.modulation-routes{display:grid;gap:9px;margin-bottom:20px}
+.modulation-route select{min-width:0;width:100%;padding:8px 5px;background:#e7ebd6;color:#415a37;border:1px solid #9aac87;border-radius:3px;font:10px var(--mono)}
+.route-depth{display:flex;align-items:center;gap:7px;min-width:0}
+.route-depth input{width:100%;min-width:0;accent-color:#9e7749;touch-action:none}
+.route-depth output{width:37px;flex:none;text-align:right;font:10px var(--mono)}
+#modulationExtras{gap:16px;padding-top:0}
+#modulationExtras .editor-group{grid-template-columns:1fr;gap:12px}
+#modulationExtras .knob{width:38px;height:38px}
+#modulationExtras .control{flex-direction:column;gap:6px}
+#modulationExtras .control-info{align-items:center;gap:5px}
+#modulationExtras .control-info span{font-size:7px}
+#modulationExtras .control-info output{font-size:12px}
+/* One musical lane: every block is a whole sequence, including its tracks. */
+.timeline-workspace{background:#253127;color:#dae5cd;padding:14px;gap:12px;border-color:#56694c}
+.timeline-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.timeline-head h2{margin:0;font:18px var(--label);font-weight:500;letter-spacing:-.4px}
+.timeline-tools,.timeline-actions{display:flex;gap:6px;flex:none}
+.timeline-workspace button{background:#485840;color:#e2e9d7;border-color:#728365;box-shadow:inset 0 1px #87917755,0 1px #152018;font:8px var(--label);padding:7px 10px;letter-spacing:.5px}
+.timeline-workspace button:hover{background:#5b6a51}
+.timeline-tools button[aria-pressed=true]{background:#d9b581;color:#253127}
+.timeline-workspace button:disabled{opacity:.4}
+#songCanvas{display:block;width:100%;flex:1;min-height:100px;outline-offset:2px;border:1px solid #56694c;border-radius:3px;touch-action:none}
+.timeline-scroll{display:flex;align-items:center;gap:12px;min-width:0}
+.timeline-scroll input{min-width:0;flex:1;height:15px;accent-color:#d6b17b;touch-action:none}
+.timeline-scroll output{font:8px var(--mono);min-width:94px;text-align:right;color:#a8b79a}
+.timeline-selected{display:flex;align-items:center;gap:14px;min-height:30px}
+.timeline-selected .name-button{flex:1;min-width:0;font:14px var(--mono);color:#e0bb83;box-shadow:none;background:none;border:none;padding:0}
+.timeline-selected label{font:6px var(--label);letter-spacing:.6px;color:#b0bd9f;display:flex;align-items:center;gap:5px;flex:none}
+.timeline-selected input{width:40px;height:26px;padding:4px;background:#364331;border:1px solid #65785a;color:#e2e9d7;font:11px var(--mono);border-radius:2px}
+.timeline-workspace>.eyebrow{font-size:7px;letter-spacing:1px;color:#9eaf91}
+.timeline-palette{display:flex;flex-wrap:wrap;gap:7px;max-height:85px;overflow:auto;min-height:28px;flex-shrink:0}
+.timeline-palette button{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;cursor:grab}
+.timeline-palette button:active{cursor:grabbing}
+.timeline-palette button small{margin-left:9px;opacity:.55;font:7px var(--mono)}
+.file-actions{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 8px;padding-top:16px;border-top:1px solid #98aa8266}
+.file-actions button{font-size:8px;padding:9px}
+.file-caption{font:10px/1.6 var(--mono);color:#637852;margin:0 0 20px;max-width:560px}
+@media(max-width:800px){.editor-view .editor-group{grid-template-columns:70px minmax(0,1fr);padding:4px 0}.editor-view .editor-knobs .knob{width:30px;height:30px}.editor-envelopes{gap:9px}.envelope-card svg{height:54px}.envelope-card{padding:6px}.envelope-card h2{font-size:7px}.timeline-selected{gap:8px}.timeline-actions button{font-size:7px;padding:7px}}
+@media(max-width:560px){
+ .editor-view .editor-groups{padding-top:4px;gap:3px}.editor-view .editor-group{grid-template-columns:49px minmax(0,1fr);gap:5px;padding:3px 0}.editor-view .editor-group h2{font-size:6px;line-height:1.4;letter-spacing:.4px}
+ .editor-view .editor-knobs .knob{width:27px;height:27px}.editor-view .editor-knobs .control-info span{font-size:5px}.editor-view .editor-knobs .control-info output{font-size:9px}.editor-view .editor-knobs .control{gap:2px}.editor-view .editor-knobs .control-info{gap:1px}
+ .editor-envelopes{gap:6px;margin:6px 0}.envelope-card{padding:5px}.envelope-card h2{font-size:6px;letter-spacing:.3px}.envelope-card svg{height:46px}.envelope-values{gap:3px}.envelope-values label{font-size:5px;gap:2px}.envelope-values input{height:21px;font-size:8px;padding:2px}
+ .editor-musical{gap:5px;padding-top:5px}.editor-musical label{font-size:5px;gap:3px;letter-spacing:.2px}.editor-musical select{font-size:7px;height:24px}.editor-musical button{height:25px;font-size:6px;padding:4px 6px}.editor-view .editor-help{font-size:5px}
+ #modulationDialog{padding:15px}.route-heading,.modulation-route{gap:6px;grid-template-columns:1fr 1fr 1.05fr}.route-heading{font-size:6px}.modulation-route select{font-size:8px;padding:8px 3px}.route-depth{gap:3px}.route-depth output{font-size:8px;width:28px}#modulationExtras .knob{width:33px;height:33px}#modulationExtras .control-info span{font-size:6px}
+ .timeline-workspace{padding:9px;gap:9px}.timeline-head{gap:5px;flex-wrap:wrap}.timeline-head h2{font-size:15px}.timeline-tools{gap:4px;margin-left:auto}.timeline-tools button{padding:6px;font-size:6px}#songCanvas{min-height:65px}.timeline-selected{gap:7px;flex-wrap:wrap}.timeline-selected .name-button{font-size:11px;min-width:120px}.timeline-actions{margin-left:auto;gap:5px}.timeline-selected input{height:24px}.timeline-actions button{font-size:6px;padding:6px 8px}.timeline-palette{max-height:68px;gap:5px}.timeline-palette button{font-size:7px;padding:7px}.timeline-palette button small{font-size:6px;margin-left:5px}.timeline-scroll output{font-size:6px;min-width:70px}.file-actions button{font-size:7px;padding:8px}.file-caption{font-size:9px}
+}
+@media(max-width:560px) and (max-height:700px){
+ .editor-view .editor-navigation{margin-bottom:3px;padding-bottom:3px}.editor-view .editor-target{margin-bottom:3px;padding:3px 4px;gap:3px}.editor-view .target-buttons button{padding:4px 5px}.editor-view .editor-toolbar{padding-bottom:4px;gap:4px}.editor-view .editor-groups{padding-top:3px;gap:1px}.editor-view .editor-group{padding:1px 0;grid-template-columns:43px minmax(0,1fr)}.editor-view .editor-knobs .knob{width:23px;height:23px}.editor-view .editor-knobs .control{gap:0}.editor-view .editor-knobs .control-info output{font-size:8px}.editor-envelopes{margin:4px 0}.envelope-card{padding:4px}.envelope-card svg{height:35px}.envelope-values input{height:18px;font-size:7px}.editor-musical{padding-top:3px}.editor-musical select{height:21px}.editor-musical button{height:22px}.timeline-palette{max-height:56px}
+}
+@media(max-width:560px) and (max-height:600px){.editor-view .editor-target>strong{display:none}.editor-view .editor-toolbar{display:flex;gap:5px;flex-wrap:wrap}.editor-view .editor-toolbar label{flex:1}.editor-view .editor-toolbar select{padding:3px;font-size:7px}.editor-view .editor-toolbar button{font-size:5px;padding:5px}.editor-view .editor-knobs .knob{width:20px;height:20px}.editor-view .editor-knobs .control-info span{font-size:4px}.envelope-card svg{height:29px}.envelope-card h2{font-size:5px}.envelope-values label{font-size:4px}.envelope-values input{height:16px;font-size:6px}.editor-musical label{font-size:4px}.editor-musical select{height:19px;font-size:6px}.editor-musical button{font-size:5px;height:20px}}
+
+@media(min-width:801px){.editor-view .editor-navigation{padding-bottom:4px;margin-bottom:4px}.editor-view .editor-group{padding:3px 0}.editor-view .envelope-card{padding:6px 8px}.editor-view .envelope-card svg{height:43px}.editor-view .editor-envelopes{margin-top:6px;gap:12px}}
+@media(max-width:560px) and (max-height:600px){.editor-view .editor-groups{padding-top:2px;gap:0}.editor-view .editor-group{padding:0}.editor-view .editor-knobs .knob{width:18px;height:18px}.editor-view .editor-knobs .control-info output{font-size:7px}.editor-view .editor-envelopes{margin:3px 0}.editor-view .editor-toolbar{padding-bottom:3px}.editor-view .editor-target{margin-bottom:2px}.editor-view .editor-musical{padding-top:2px}}
+@media(max-width:560px) and (min-height:601px) and (max-height:800px){
+ .editor-view .editor-toolbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto auto;gap:5px;align-items:end;padding-bottom:5px}
+ .editor-view .editor-toolbar label{flex-direction:column;align-items:start;gap:3px;font-size:5px}
+ .editor-view .editor-toolbar select{max-width:100%;width:100%;height:23px;padding:3px;font-size:7px}
+ .editor-view .editor-toolbar button{height:24px;font-size:5px;padding:5px}
+ .editor-view .editor-knobs .knob{width:24px;height:24px}.editor-view .editor-knobs .control-info output{font-size:8px}.editor-view .editor-group{padding:2px 0}.editor-view .envelope-card svg{height:38px}
+}
+
+@media(max-width:560px) and (min-height:701px) and (max-height:800px){.editor-view .envelope-card svg{height:32px}.editor-view .editor-envelopes{margin:4px 0}}
+
+@media(max-width:800px){.editor-musical .knob{width:30px;height:30px}.editor-musical .control-info output{font-size:10px}}
+@media(max-width:560px){.editor-musical .control{flex-direction:row;gap:3px}.editor-musical .knob{width:24px;height:24px}.editor-musical .control-info{align-items:flex-start;gap:1px;max-width:100%}.editor-musical .control-info span{font-size:5px}.editor-musical .control-info output{font-size:8px}.editor-musical button{max-width:67px}}
+@media(max-width:560px) and (max-height:700px){.editor-musical .knob{width:21px;height:21px}.editor-musical .control-info output{font-size:7px}}
+@media(max-width:560px) and (max-height:600px){.editor-musical .knob{width:18px;height:18px}.editor-musical .control-info span{font-size:4px}.editor-musical .control-info output{font-size:6px}.editor-musical{gap:4px}}
+
+.timeline-tools label{display:flex;align-items:center;gap:5px;font:7px var(--mono);color:#60764e}.timeline-tools select{height:27px;padding:3px;background:#e3e7cf;color:#425a36;border:1px solid #95a67f;border-radius:3px;font:10px var(--mono)}
+@media(max-width:560px){.timeline-head{align-items:start;flex-wrap:wrap}.timeline-tools{flex-wrap:wrap;gap:5px}.timeline-tools label{font-size:6px}.timeline-tools label .eyebrow{font-size:6px}}

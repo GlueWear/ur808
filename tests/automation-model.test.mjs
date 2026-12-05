@@ -1,0 +1,23 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const ctx=vm.createContext({TextEncoder});
+for(const n of ['model','session','design','project'])vm.runInContext(fs.readFileSync(new URL('../ui/'+n+'.js',import.meta.url),'utf8'),ctx);
+vm.runInContext(fs.readFileSync(new URL('../ui/files.js',import.meta.url),'utf8').split('function downloadShareFile')[0]+'\nObject.assign(U808,{makeShareFile,parseShareFile});',ctx);
+const m=ctx.U808,copy=x=>JSON.parse(JSON.stringify(x));let count=0;
+const check=(name,fn)=>{fn();count++;console.log('PASS '+name)};
+const p=copy(m.newProject()),q=p.sequences[0],t=q.tracks[0]=copy(m.makeTrack('Swell',1));q.bars=4; // This fixture exercises four-bar automation curves.
+t.events=[{id:'held',inst:1,pad:0,note:48,tick:0,len:7680,velocity:90}];
+const untouched=copy(p);
+check('legacy songs retain identical data and fingerprints without automation',()=>{assert.deepEqual(copy(m.normalizeProject(p)),untouched);assert.equal(m.volumeAt(undefined,500),1000);assert.equal(m.volumeAt([],500),1000);assert.ok(!Object.hasOwn(m.makeTrack(),'volume'))});
+t.volume=[{tick:0,value:0},{tick:1920,value:1000},{tick:3840,value:400},{tick:15360,value:400}];
+check('curves interpolate and hold their end values without changing note velocity',()=>{assert.equal(m.volumeAt(t.volume,960),500);assert.equal(m.volumeAt(t.volume,2880),700);assert.equal(m.volumeAt(t.volume,16000),400);assert.equal(m.volumeAt(t.volume,-1),0);assert.equal(t.events[0].velocity,90)});
+check('song imports and exports preserve every curve point exactly',()=>{const f=m.makeShareFile('song',p);assert.deepEqual(copy(m.parseShareFile(f.text).data),p);assert.notEqual(m.songFingerprint(p),m.songFingerprint(untouched))});
+check('track and sequence duplication copy curves independently',()=>{const a=copy(m.copyTrack(t,'Copy')),b=copy(m.copySequence(q,'Copy'));a.volume[0].value=30;b.tracks[0].volume[1].value=10;assert.equal(t.volume[0].value,0);assert.equal(t.volume[1].value,1000);assert.deepEqual(a.volume.slice(1),t.volume.slice(1))});
+check('a forward stroke paints a continuous ramp and preserves distant curve sections',()=>{let points=m.paintVolume(t.volume,{tick:5000,value:200},{tick:7000,value:900},15360);assert.equal(m.volumeAt(points,5000),200);assert.equal(m.volumeAt(points,6000),550);assert.equal(m.volumeAt(points,7000),900);assert.equal(m.volumeAt(points,3000),m.volumeAt(t.volume,3000));assert.equal(m.volumeAt(points,10000),m.volumeAt(t.volume,10000));assert.equal(m.volumeAt(t.volume,5000),400)});
+check('reverse strokes overwrite an existing region without changing time or note data',()=>{const points=m.paintVolume(t.volume,{tick:7000,value:100},{tick:5000,value:800},15360);assert.equal(m.volumeAt(points,6000),450);assert.equal(m.volumeAt(points,1000),m.volumeAt(t.volume,1000));assert.deepEqual(t.events,untouched.sequences[0].tracks[0].events)});
+check('straight freehand gestures remain compact across many pointer events',()=>{let points=[];for(let x=0;x<500;x++)points=m.paintVolume(points,{tick:x*20,value:x*2},{tick:(x+1)*20,value:(x+1)*2},15360);assert.ok(points.length<12);assert.ok(Math.abs(m.volumeAt(points,5000)-500)<1.5);assert.ok(Math.abs(m.volumeAt(points,10000)-1000)<1.5)});
+check('invalid, unordered, excessive and unbounded curves are rejected by file import',()=>{for(const volume of [null,{},[{tick:'0',value:5}],[{tick:0,value:'5'}],[{tick:-1,value:5}],[{tick:15361,value:5}],[{tick:0,value:1001}],[{tick:0,value:-1}],[{tick:1.5,value:5}],[{tick:1,value:5.5}],[{tick:0,value:5,extra:1}],[{tick:2,value:5},{tick:1,value:7}],[{tick:0,value:5},{tick:0,value:7}],Array.from({length:1025},(_,tick)=>({tick,value:5}))]){const bad=copy(p);bad.sequences[0].tracks[0].volume=volume;assert.throws(()=>m.normalizeProject(bad));const raw=JSON.parse(m.makeShareFile('song',p).text);raw.data=bad;assert.throws(()=>m.parseShareFile(JSON.stringify(raw)))}});
+check('shortening a loop preserves its boundary value and produces a valid song',()=>{const short=copy(p),track=short.sequences[0].tracks[0];short.sequences[0].bars=1;m.trimTrackVolume(track,3840);assert.equal(track.volume.at(-1).tick,3840);assert.equal(track.volume.at(-1).value,400);assert.deepEqual(copy(m.normalizeProject(short)),copy(short))});
+check('a curve that begins beyond a shortened loop still retains its previous held level',()=>{const t={volume:[{tick:8000,value:300},{tick:12000,value:900}]};m.trimTrackVolume(t,3840);assert.equal(m.volumeAt(t.volume,0),300);assert.deepEqual(copy(m.normalizeVolume(t.volume,3840)),copy(t.volume))});
+console.log('PASS '+count+' automation model and file checks');

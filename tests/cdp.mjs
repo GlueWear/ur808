@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {setTimeout as wait} from 'node:timers/promises';
+const OUT=new URL('./artifacts-v2/',import.meta.url).pathname;fs.mkdirSync(OUT,{recursive:true});
+export class Tab{
+ constructor(ws,out=OUT){this.out=out;fs.mkdirSync(out,{recursive:true});this.ws=new WebSocket(ws);this.n=0;this.pending=new Map;this.open=new Promise((r,j)=>{this.ws.onopen=r;this.ws.onerror=j});this.ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id){this.pending.get(m.id)?.(m);this.pending.delete(m.id)}}}
+ async call(method,params={}){await this.open;return new Promise((resolve,reject)=>{const id=++this.n,t=setTimeout(()=>reject(Error('CDP timeout '+method)),60000);this.pending.set(id,m=>{clearTimeout(t);resolve(m)});this.ws.send(JSON.stringify({id,method,params}))})}
+ async eval(expression){const r=await this.call('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(r.result?.exceptionDetails)throw Error(r.result.exceptionDetails.exception?.description||r.result.exceptionDetails.text);return r.result.result.value}
+ async click(selector){const pos=await this.eval(`(()=>{const b=document.querySelector(${JSON.stringify(selector)});if(!b)return null;b.scrollIntoView({block:'center'});const r=b.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}})()`);assert.ok(pos,selector);for(const type of ['mouseMoved','mousePressed','mouseReleased'])await this.call('Input.dispatchMouseEvent',{type,...pos,button:'left',clickCount:1});await wait(100)}
+ async key(key,downOnly=false){const code={Tab:'Tab',' ':'Space',Escape:'Escape',Enter:'Enter',ArrowUp:'ArrowUp',ArrowDown:'ArrowDown',ArrowLeft:'ArrowLeft',ArrowRight:'ArrowRight',Home:'Home',End:'End',Delete:'Delete',Backspace:'Backspace','[':'BracketLeft',']':'BracketRight'}[key]||(/^F[1-9]$/.test(key)?key:/^[0-9]$/.test(key)?'Digit'+key:'Key'+key.toUpperCase()),vk={Tab:9,' ':32,Escape:27,Enter:13,ArrowUp:38,ArrowDown:40,ArrowLeft:37,ArrowRight:39,Home:36,End:35,Delete:46,Backspace:8,'[':219,']':221}[key]||(/^F[1-9]$/.test(key)?111+Number(key.slice(1)):key.toUpperCase().charCodeAt(0));for(const type of downOnly?['keyDown']:['keyDown','keyUp'])await this.call('Input.dispatchKeyEvent',{type,key,code,windowsVirtualKeyCode:vk,modifiers:0,...(type==='keyDown'&&key.length===1?{text:key,unmodifiedText:key}:{})});await wait(45)}
+ async size(width,height,mobile=false){await this.call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile});await wait(180)}
+ async shot(name){await wait(300);const r=await this.call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});fs.writeFileSync(this.out+'/'+name+'.png',Buffer.from(r.result.data,'base64'))}
+}

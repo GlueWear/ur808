@@ -1,0 +1,118 @@
+/* A dedicated editing workspace, independent of the performance apparatus. */
+body.piano-open{min-height:0}
+.device.notes-view{width:min(1380px,100%);height:calc(100dvh - 34px);min-height:0;padding:16px 18px 12px;grid-template-rows:var(--brand-row) minmax(0,1fr) var(--transport-row);gap:10px}
+.device.notes-view>.footer{display:none}
+.piano-workspace{--roll-bg:#202722;--roll-surface:#2b332d;--roll-border:#495348;--roll-text:#e2e8db;--roll-muted:#a4b29d;--roll-accent:#e4b27c;display:flex;flex-direction:column;position:relative;min-height:0;min-width:0;overflow:hidden;border:1px solid #3e4d38;border-radius:6px;background:var(--roll-bg);color:var(--roll-text);box-shadow:inset 0 1px #73806b44,0 2px 4px #44533b44;font:11px var(--mono)}
+.piano-workspace button,.piano-workspace input,.piano-workspace select{font:10px var(--mono)}
+.piano-header{display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid var(--roll-border);background:#303a31;min-width:0;flex:none}
+.piano-heading{flex:none}.piano-heading>span{font:7px var(--label);letter-spacing:1.7px;color:var(--roll-muted)}.piano-heading h2{font:600 22px/1.1 var(--label);margin:3px 0 0;color:#f0ead6;white-space:nowrap}
+.roll-song{border:0;border-left:1px solid var(--roll-border);background:none;padding:0 0 0 15px;color:var(--roll-muted);font:10px var(--mono);max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.piano-context{display:grid;grid-template-columns:repeat(3,minmax(70px,1fr));gap:12px;flex:1;min-width:0}.piano-workspace label{display:flex;flex-direction:column;gap:5px;min-width:0;color:var(--roll-muted);font:8px var(--label);letter-spacing:.6px}
+.piano-workspace select,.piano-workspace input[type=number]{min-width:0;width:100%;height:29px;padding:4px 7px;border:1px solid #56634f;border-radius:3px;background:#202920;color:var(--roll-text);outline-offset:1px;color-scheme:dark;letter-spacing:0}
+.piano-workspace select:disabled,.piano-workspace input:disabled{opacity:.45}.piano-workspace input[type=number]{appearance:textfield}.piano-workspace input::-webkit-inner-spin-button,.piano-workspace input::-webkit-outer-spin-button{appearance:none}
+.roll-button{border:1px solid #596750;border-radius:3px;background:#333e32;color:#d8e1cc;min-height:30px;padding:5px 9px;font:8px var(--label)!important;letter-spacing:.5px;white-space:nowrap;box-shadow:inset 0 1px #6d7b5c33}
+.roll-button:hover{background:#414e3b}.roll-button:active{background:#526048}.roll-button[aria-pressed=true]{background:#d3ac78;color:#252d23;border-color:#edc795;box-shadow:inset 0 1px #fff0cb77}.roll-button:disabled{opacity:.3}.piano-workspace button:focus-visible,.piano-workspace input:focus-visible,.piano-workspace select:focus-visible,.piano-workspace canvas:focus-visible{outline:2px solid #83b5d2;outline-offset:1px}
+#rollInspectorToggle,#rollFitMenu,#rollBack,#pianoWorkspace #rollVolumeLabel{display:none}
+#pianoWorkspace #rollNav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;height:auto;min-height:0;flex:none;width:100%;padding:9px 12px;border-bottom:1px solid var(--roll-border)}
+.roll-tools,.roll-zoom-tools,.roll-grid-options{display:flex;align-items:center;gap:5px;min-width:0}.roll-grid-options{gap:10px}.roll-grid-options label{display:flex;flex-direction:row;align-items:center;gap:6px}.roll-grid-options select{width:auto;max-width:none!important}
+
+.piano-track-settings{display:flex;align-items:center;gap:14px;padding:8px 12px;border-bottom:1px solid var(--roll-border);background:#242e25;flex:none}
+.piano-track-settings>label{width:64px;flex:none}.piano-track-settings>label:nth-child(3){width:90px}.piano-track-settings .roll-swing-label{width:145px;position:relative}.roll-swing-label output{position:absolute;right:0;top:0;color:var(--roll-accent);font:9px var(--mono)}
+.piano-workspace input[type=range]{accent-color:#d4b17d;min-width:0;touch-action:none}.roll-swing-label input{width:100%;height:29px;margin:0}
+.roll-edit-actions{display:flex;gap:6px;align-items:center;margin-left:auto}.roll-edit-actions .roll-button:last-child{color:#e9b39b}
+.piano-body{display:grid;grid-template-columns:minmax(0,1fr) 185px;flex:1;min-height:0;min-width:0;overflow:hidden}
+.piano-editor{display:grid;grid-template-rows:minmax(0,1fr) 76px 29px 25px;min-width:0;min-height:0;overflow:hidden;border-right:1px solid var(--roll-border)}
+.roll-canvas-wrap{display:grid;grid-template-columns:minmax(0,1fr) 18px;min-width:0;min-height:0;overflow:hidden;position:relative}
+#pianoWorkspace #roll{display:block;grid-column:auto;grid-row:auto;min-width:0;min-height:0;width:100%;height:100%;touch-action:none;outline-offset:-2px;user-select:none}
+#rollPitchScroll{width:14px;height:100%;min-height:0;margin:0 2px;writing-mode:vertical-lr;direction:rtl;align-self:stretch}
+.roll-velocity-wrap{border-top:1px solid #59644c;min-height:0;background:#1b231d;position:relative}.roll-overview-wrap{min-height:0;border-top:1px solid #485440;background:#252f25;padding:3px 18px 2px 0}
+.roll-lane-controls{position:absolute;left:4px;top:5px;bottom:4px;display:flex;flex-direction:column;justify-content:space-between;gap:2px;max-width:134px}
+#pianoWorkspace .roll-lane-controls select{height:24px;padding:2px;font-size:8px;border-color:#738162;background:#384630;color:#f4e1b7;flex:none;cursor:pointer}
+.roll-lane-footer{display:flex;align-items:center;justify-content:space-between;min-height:16px;gap:2px}.roll-lane-footer output{font:8px var(--mono);color:#c3d1b6;padding-left:3px}
+#pianoWorkspace #rollResetVolume{min-height:0;height:20px;width:24px;padding:0;font-size:15px!important;line-height:1;color:#f1c28c}
+#rollVelocity{cursor:crosshair}
+@media(max-width:600px){.roll-lane-controls{top:3px;bottom:2px}#pianoWorkspace .roll-lane-controls select{height:20px;font-size:7px}#pianoWorkspace #rollResetVolume{height:17px;width:23px;font-size:13px!important}.roll-lane-footer{min-height:15px}.roll-lane-footer output{font-size:7px}}
+@media(max-height:700px){.roll-lane-controls{top:2px;bottom:1px}#pianoWorkspace .roll-lane-controls select{height:18px;font-size:7px}#pianoWorkspace #rollResetVolume{height:14px;font-size:12px!important}.roll-lane-footer{min-height:12px}.roll-lane-footer output{font-size:7px}}
+#rollVelocity,#rollOverview{display:block;width:100%;height:100%;touch-action:none;user-select:none}
+.roll-time-scroll{display:flex;align-items:center;gap:10px;padding:3px 9px;background:#303a2e;min-width:0}.roll-time-scroll input{flex:1;width:0;height:14px;margin:0}.roll-time-scroll output{font:8px var(--mono);color:#b6c0ab;white-space:nowrap;flex:none}
+.roll-inspector{display:flex;flex-direction:column;gap:18px;min-width:0;min-height:0;padding:15px 12px;background:#2b352a;overflow:auto;scrollbar-width:thin;scrollbar-color:#738065 #2b352a}
+.roll-inspector-heading{display:flex;flex-direction:column;gap:8px;min-width:0}.roll-inspector-heading>span{font:7px var(--label);letter-spacing:1.4px;color:var(--roll-muted)}.roll-inspector-heading>strong{font:16px var(--label);color:#f3e6c9}.roll-inspector-heading>small{font:9px var(--mono);line-height:1.5;color:#a9b69e;overflow-wrap:anywhere}
+.roll-note-fields{display:grid;gap:13px}.roll-inspector-view{display:flex;align-items:center;justify-content:space-between;gap:6px;font:7px var(--label);letter-spacing:.5px;color:#a4b29a}.roll-inspector-view>div{display:flex;gap:5px}.roll-inspector-view .roll-button{width:28px;font-size:16px!important;padding:2px}
+.roll-inspector-help{font:9px/1.8 var(--mono);color:#9fab94;margin:0}.roll-preview-notice{font:8px/1.7 var(--mono);color:#e6b986}
+.piano-status{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 12px;border-top:1px solid var(--roll-border);color:#aab89f;font:8px var(--mono);min-height:27px;flex:none}.piano-status #rollHelp{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.piano-status #rollPlayback{font-size:10px;color:#e4cf9e;white-space:nowrap}
+@media(max-width:1050px){.roll-song{display:none}.piano-header{gap:12px}.piano-heading h2{font-size:19px}.piano-body{grid-template-columns:minmax(0,1fr) 160px}.roll-inspector{padding:12px 9px;gap:14px}.piano-context{gap:9px}.piano-workspace .piano-track-settings{gap:10px}}
+@media(max-width:800px){.device.notes-view{height:calc(100dvh - 28px)}.piano-heading>span{display:none}.piano-header{padding:11px 12px;flex-wrap:wrap;gap:9px}.piano-heading{flex:1}.piano-context{order:3;flex-basis:100%}.piano-header #rollSoundEdit{margin-left:auto}.piano-editor{grid-template-rows:minmax(0,1fr) 65px 26px 24px}.piano-track-settings .roll-swing-label{width:120px}.piano-workspace .roll-grid-options{gap:7px}}
+@media(max-width:600px){
+ .device.notes-view{height:calc(100dvh - 25px);padding-left:10px;padding-right:10px;gap:7px}.piano-workspace{font-size:10px;border-radius:4px}
+ .piano-header{padding:9px 9px 8px;gap:7px}.piano-heading h2{font-size:19px;margin:0}.piano-context{gap:6px;grid-template-columns:repeat(3,minmax(0,1fr))}.piano-workspace label{font-size:6px;letter-spacing:.3px;gap:3px}.piano-workspace select,.piano-workspace input[type=number]{height:27px;padding:4px;font-size:9px}
+ #pianoWorkspace #rollNav{padding:7px;gap:7px}.roll-tools{width:100%;gap:4px}.roll-tools .roll-button{flex:1}.roll-button{min-height:27px;padding:5px 6px;font-size:6px!important;letter-spacing:.2px}.roll-grid-options{gap:6px}.roll-grid-options label{font-size:6px;gap:4px}.roll-grid-options select{height:25px;font-size:8px;max-width:65px!important}
+ .roll-zoom-tools{gap:4px;flex:1;justify-content:flex-end}.roll-zoom-tools .roll-button{min-height:26px}.roll-zoom-tools{width:100%;flex-basis:100%;justify-content:space-between}.roll-zoom-tools .roll-button:nth-child(n+3){flex:1}
+ .piano-track-settings{display:grid;grid-template-columns:41px 49px 64px minmax(0,1fr);gap:7px!important;padding:7px}.piano-track-settings>label,.piano-track-settings>label:nth-child(3),.piano-track-settings .roll-swing-label{width:100%;min-width:0}.roll-swing-label output{font-size:7px;top:-1px}.roll-swing-label input{height:27px}.roll-edit-actions{grid-column:1 / -1;display:flex;width:100%;justify-content:flex-end;gap:5px}.roll-edit-actions .roll-button{min-height:24px;padding:4px 7px;font-size:6px!important}
+ .piano-body{display:flex;flex-direction:column}.piano-editor{flex:1;grid-template-rows:minmax(0,1fr) 48px 24px 22px;border-right:0}.roll-canvas-wrap{grid-template-columns:minmax(0,1fr) 16px}#rollPitchScroll{width:12px}
+ .roll-inspector{flex:none;overflow:hidden;display:block;padding:7px;border-top:1px solid #4c5943}.roll-inspector-heading{display:flex;flex-direction:row;align-items:center;gap:8px;margin-bottom:6px}.roll-inspector-heading>span{font-size:5px}.roll-inspector-heading>strong{font-size:10px}.roll-inspector-heading>small,.roll-inspector-view,.roll-inspector-help{display:none}.roll-note-fields{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.roll-note-fields label{font-size:5px}.roll-note-fields select,.roll-note-fields input[type=number]{height:25px;font-size:9px}.roll-preview-notice{font-size:6px;margin-top:4px}
+ .roll-time-scroll{padding:3px 6px;gap:5px}.roll-time-scroll output{font-size:6px}.piano-status{min-height:23px;padding:5px 7px;font-size:6px}.piano-status #rollPlayback{font-size:8px}
+}
+@media(max-width:600px) and (max-height:700px){.piano-header{padding:7px}.piano-heading h2{font-size:16px}.piano-header #rollSoundEdit{min-height:24px}.piano-workspace select,.piano-workspace input[type=number]{height:24px}.piano-context label{font-size:5px}#pianoWorkspace #rollNav{padding:5px;gap:5px}.roll-button{min-height:24px}.roll-tools .roll-button{min-height:24px}.roll-grid-options select{height:23px}.roll-zoom-tools .roll-button{min-height:23px}.piano-track-settings{padding:5px}.piano-track-settings .roll-edit-actions{grid-column:1 / -1}.roll-edit-actions .roll-button{min-height:21px;padding:3px 6px}.piano-editor{grid-template-rows:minmax(0,1fr) 37px 21px 18px}.roll-inspector{padding:5px}.roll-inspector-heading{margin-bottom:4px}.roll-note-fields select,.roll-note-fields input[type=number]{height:22px}.piano-status{min-height:20px;padding:4px 6px}}
+@media(max-height:600px) and (min-width:601px){.device.notes-view{gap:6px;padding-top:15px;padding-bottom:10px}.piano-header{padding:6px 9px;flex-wrap:nowrap}.piano-context{order:0;flex-basis:auto}.piano-heading h2{font-size:16px}.piano-workspace label{font-size:6px}.piano-workspace select,.piano-workspace input[type=number]{height:24px}.piano-workspace .roll-button{min-height:24px}#pianoWorkspace #rollNav{padding:5px 8px;gap:6px}.piano-track-settings{padding:5px 8px}.piano-editor{grid-template-rows:minmax(0,1fr) 36px 22px 20px}.piano-inspector{padding:7px}.roll-inspector-help,.roll-inspector-heading>span{display:none}.roll-inspector{gap:10px}.roll-note-fields{gap:7px}.piano-status{min-height:20px;padding:4px 8px}.piano-header #rollSoundEdit{display:none}}
+/* Small screens keep the grid open; note properties are an explicit drawer. */
+@media(max-width:600px){
+ .device.notes-view{padding:8px;gap:6px}
+ .piano-header #rollSoundEdit{margin-left:0}.piano-heading{min-width:0}.piano-header{gap:5px}.piano-header>.roll-button{padding:5px;flex:none;font-size:6px!important}
+ #rollInspectorToggle{display:block}#rollInspectorToggle[aria-expanded=true]{background:#d3ac78;color:#252d23;border-color:#edc795}
+ #pianoWorkspace #rollNav{column-gap:7px}.roll-grid-options{flex:1}.roll-zoom-tools{width:auto;flex-basis:auto;flex:0;gap:4px}.roll-zoom-tools #rollFit,.roll-zoom-tools #rollFitNotes{display:none}
+ #rollFitMenu{display:block;width:55px;height:25px;padding:3px;font-size:8px}
+ .roll-inspector{display:none;position:absolute;left:0;right:0;bottom:23px;z-index:2;box-shadow:0 -5px 20px #0d160d99;padding:9px;background:#35432e}
+ .inspector-open .roll-inspector{display:block}.roll-inspector-heading{margin-bottom:7px}.roll-note-fields label{font-size:6px}.roll-note-fields select,.roll-note-fields input[type=number]{height:30px;font-size:10px}
+}
+@media(max-width:600px) and (max-height:700px){#rollFitMenu{height:23px}.roll-inspector{bottom:20px}.piano-header{gap:4px}.piano-heading h2{font-size:15px}}
+@media(max-width:600px){
+ .roll-grid-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;min-width:0}.drum-grid .roll-grid-options{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .roll-grid-options label{flex-direction:column;align-items:stretch;gap:3px;font-size:5px}.roll-grid-options select{width:100%;max-width:none!important;min-width:0;padding:3px;font-size:8px}
+ .roll-zoom-tools{flex:0 0 auto;align-self:flex-end;margin-bottom:1px;min-width:0}
+}
+@media(max-height:600px) and (min-width:601px){
+ .device.notes-view{--brand-row:44px;--transport-row:37px;padding:7px 12px;gap:6px}.device.notes-view .brandbar{padding-bottom:0}.device.notes-view .brand h1{font-size:28px}.device.notes-view .brand h1:before{height:25px}.device.notes-view .transport-button{height:33px;width:48px;gap:1px}.device.notes-view .transport-button i{font-size:13px}.device.notes-view .transport-button span{font-size:6px}.device.notes-view .transport{padding:0}.piano-header .roll-heading{flex:none}
+ .piano-header{gap:7px}.piano-heading h2{font-size:15px}.piano-context{gap:7px}.roll-grid-options label{gap:4px}.roll-grid-options{gap:7px}.piano-track-settings .roll-swing-label{width:105px}.piano-track-settings>label{width:50px}.piano-track-settings>label:nth-child(3){width:75px}
+}
+@media(max-height:500px) and (min-width:601px){
+ body.piano-open{padding:0}.device.notes-view{width:100%;height:100dvh;max-height:none;border:0;border-radius:0;padding:0;box-shadow:none;grid-template-rows:minmax(0,1fr) 37px;gap:3px;background:#263025}
+ .device.notes-view>.brandbar,.device.notes-view>.screw,.device.notes-view:after{display:none}.device.notes-view>.transport{padding:0 9px}.device.notes-view .transport-utils .small-button{font-size:7px;padding:6px}
+ .piano-workspace{border:0;border-radius:0}.piano-header{padding:5px 8px}.piano-heading h2{font-size:14px}.piano-heading>span{display:none}
+ #rollBack{display:block}#pianoWorkspace #rollVolumeLabel{display:flex;width:85px;flex:none}#rollVolume{margin:0;height:24px;width:100%}
+ .piano-track-settings{gap:9px!important}.piano-track-settings .roll-swing-label{width:90px}
+}
+/* Selection and clipboard actions stay together on touch and desktop. */
+.piano-track-settings{flex-wrap:wrap}
+.roll-edit-actions{flex-wrap:wrap;row-gap:5px}
+.roll-action-short{display:none}
+#rollSelectionCount{flex:none;color:#45dcff;white-space:nowrap;font-size:8px}
+#rollHelp{flex:1;min-width:0}
+@media(max-width:1100px) and (min-width:601px){.roll-edit-actions{flex-basis:100%;justify-content:flex-end}}
+@media(max-width:600px){.roll-edit-actions{justify-content:space-between;gap:4px;flex-wrap:nowrap}.roll-edit-actions .roll-button{padding-left:5px;padding-right:5px}.roll-action-long{display:none}.roll-action-short{display:inline}#rollSelectionCount{font-size:6px}.piano-status{gap:6px}}
+@media(max-height:600px) and (min-width:601px){.piano-track-settings{column-gap:10px}.roll-edit-actions{flex-basis:auto;flex:1;gap:4px}.roll-edit-actions .roll-button{padding:3px 5px;font-size:6px!important}.roll-action-long{display:none}.roll-action-short{display:inline}}
+
+/* Previous/next controls stay beneath their own selector. View controls share one inspector block. */
+.piano-context{align-items:start}
+.roll-context-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.roll-context-arrows{display:flex;gap:4px}
+#pianoWorkspace .roll-context-arrows .roll-button{flex:1;min-height:0;height:23px;padding:0 7px;font-size:16px!important;line-height:1;color:#e4cf9e}
+.roll-view-controls{display:grid;gap:10px;padding-top:12px;border-top:1px solid var(--roll-border)}
+.roll-view-controls .roll-inspector-view{display:flex;min-height:28px}
+@media(max-width:800px){.roll-context-field{gap:4px}}
+@media(max-width:600px){
+ .roll-context-field{gap:3px}
+ #pianoWorkspace .roll-context-arrows .roll-button{height:23px;font-size:15px!important}
+ .roll-view-controls{gap:5px;padding-top:7px;margin-top:8px}
+ .roll-view-controls .roll-inspector-view{display:flex;min-height:27px;font-size:7px}
+ .roll-view-controls .roll-inspector-view .roll-button{width:33px;min-height:27px;font-size:17px!important}
+}
+@media(max-height:700px) and (max-width:600px){#pianoWorkspace .roll-context-arrows .roll-button{height:20px}.roll-view-controls{gap:3px;padding-top:5px}.roll-view-controls .roll-inspector-view{min-height:25px}.roll-view-controls .roll-inspector-view .roll-button{min-height:25px}}
+@media(max-height:500px) and (min-width:601px){.roll-context-field{gap:2px}#pianoWorkspace .roll-context-arrows .roll-button{height:18px;font-size:14px!important}.roll-view-controls{gap:5px;padding-top:7px}}
+@media(max-height:600px) and (min-width:601px){
+ .roll-inspector{overflow:hidden}
+ .roll-inspector-heading{flex:none}
+ .roll-note-fields{min-height:0;overflow-y:auto;align-content:start;flex:1;scrollbar-width:thin;scrollbar-color:#738065 #2b352a}
+ .roll-view-controls{order:-1;flex:none;gap:4px;padding:0 0 7px;border-top:0;border-bottom:1px solid var(--roll-border)}
+ .roll-view-controls .roll-inspector-view{min-height:24px}
+ .roll-view-controls .roll-inspector-view .roll-button{min-height:24px;height:24px}
+}

@@ -1,0 +1,27 @@
+# Local deployment state, backups and test output
+/backups/
+/.stage-targets.local.json
+/tests/artifacts*/
+/tests/*-eval.hoon
+/tests/*-compile.hoon
+/tests/*-debug.hoon
+/tests/agent-helpers.hoon
+*.log
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+
+# Credentials and pier data
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.jam
+*.pill
+.urb/
+
+# Personal song exports; the intentional bundled song is tracked
+*.ur808
+!/bundled-songs/*.ur808

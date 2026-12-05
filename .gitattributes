@@ -1,0 +1,3 @@
+# Preserve upstream bundled source bytes, including generated whitespace.
+ui/wam-vendor/** -whitespace
+desk/lib/ur808/wam/** -whitespace
