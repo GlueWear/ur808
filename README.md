@@ -10,7 +10,7 @@ WAM 2 plug-ins can supply additional instruments and effects. Synth-101 and Simp
 
 ## Keyboard hardware interface
 
-The default front end is the metal keyboard design in version 0.14.1. It uses the existing synthesis, recording, Piano Roll, plug-in and sharing engines.
+The default front end is the metal keyboard design in version 0.14.2. It uses the existing synthesis, recording, Piano Roll, plug-in and sharing engines.
 
 | Keys | Action |
 | --- | --- |
@@ -82,6 +82,7 @@ Then run browser tests **one at a time** in another terminal. The bundled-song b
 
 ```sh
 node tests/hardware.test.mjs
+node tests/sharing-status.test.mjs
 node tests/library-playback-layout.test.mjs
 node tests/bundled-song-browser.test.mjs
 ```
