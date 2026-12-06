@@ -11,7 +11,6 @@ function beginInlineName(anchor,label,value,apply,max=40,options={}){
   e.stopPropagation();if(e.isComposing)return;
   if(e.key==='Enter'){e.preventDefault();finishInlineName(true)}
   else if(e.key==='Escape'){e.preventDefault();finishInlineName(false)}
-  else if(/^F[1-4]$/.test(e.key)){e.preventDefault();if(e.repeat)return;finishInlineName(true);if(e.key==='F4')goMain();else{const n=+e.key.slice(1)-1;if(!softButtons[n].disabled)softActions[n]?.()}}
  });
  input.addEventListener('keyup',e=>e.stopPropagation());
  input.focus({preventScroll:true});input.select();

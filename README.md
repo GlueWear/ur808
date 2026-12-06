@@ -8,6 +8,32 @@ WAM 2 plug-ins can supply additional instruments and effects. Synth-101 and Simp
 
 **Neon Horizon** comes as an ordinary private saved song in My Songs. New Song starts blank.
 
+## Keyboard hardware interface
+
+The default front end is the metal keyboard design in version 0.14.1. It uses the existing synthesis, recording, Piano Roll, plug-in and sharing engines.
+
+| Keys | Action |
+| --- | --- |
+| A–K / Z–comma | Play the sixteen pads |
+| Space | Play / stop |
+| Command alone | Record |
+| Option / Alt alone | Overdub |
+| Control alone, or Ctrl/Command+Z | Undo |
+| Up / Down | Select pad bank A–D |
+| Left / Right | Select the previous / next existing track |
+| Q–I / O / P | Select an instrument / previous eight-slot bank / next eight-slot bank |
+| 1–4 | The functions beneath the LCD |
+| 6 / 7 / 8 | Solo / metronome settings / Track Mute |
+| 9 / 0 / − | Main / Save song / Library |
+| + / Shift+− / tempo wheel | Increase / decrease tempo |
+| Alt + arrows in Piano Roll | Nudge selected notes; add Shift for bars or octaves |
+
+O/P stop at the first and last instrument banks. Moving between tracks selects the matching group of eight quick keys.
+
+The number row handles commands, the Q row selects instruments, and the A/Z rows play pads. Text fields retain ordinary typing. The fifth command position is unused.
+
+Modifier shortcuts act on a standalone tap; typing, shortcuts, pointer gestures and focused controls retain their normal behavior. The on-screen controls also work with a mouse or touch. Space supplies Stop; there is no dedicated Stop key.
+
 ## Source layout
 
 | Path | Contents |
@@ -55,6 +81,7 @@ node tests/server.mjs
 Then run browser tests **one at a time** in another terminal. The bundled-song browser test uses the snapshot produced by the native test above:
 
 ```sh
+node tests/hardware.test.mjs
 node tests/library-playback-layout.test.mjs
 node tests/bundled-song-browser.test.mjs
 ```

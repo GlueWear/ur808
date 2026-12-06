@@ -10,7 +10,7 @@ fs.mkdirSync(out,{recursive:true});
 const checks=[];let chrome,t,audioResult;
 async function until(fn,label){for(let n=0;n<150;n++){try{if(await fn())return}catch{}await wait(50)}throw Error('Timed out: '+label)}
 async function check(name,code){const passed=!!await t.eval(code);checks.push({name,passed});console.log((passed?'PASS ':'FAIL ')+name);assert.ok(passed,name)}
-async function key(index,type){const value=await t.eval('KEYS['+index+']');return t.call('Input.dispatchKeyEvent',{type:type==='keydown'?'keyDown':'keyUp',key:value,code:'Key'+value.toUpperCase(),windowsVirtualKeyCode:value.toUpperCase().charCodeAt(0),modifiers:0,...(type==='keydown'?{text:value,unmodifiedText:value}:{})})}
+async function key(index,type){const value=await t.eval('KEYS['+index+']');return t.call('Input.dispatchKeyEvent',{type:type==='keydown'?'keyDown':'keyUp',key:value,code:value===','?'Comma':'Key'+value.toUpperCase(),windowsVirtualKeyCode:value===','?188:value.toUpperCase().charCodeAt(0),modifiers:0,...(type==='keydown'?{text:value,unmodifiedText:value}:{})})}
 try{
  await fetch(base+'/control',{method:'POST',body:'{"reset":true}'});
  chrome=spawn((process.env.UR808_CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'),['--headless=new','--mute-audio','--autoplay-policy=no-user-gesture-required','--no-first-run','--remote-debugging-port='+port,'--user-data-dir=/private/tmp/ur808-wam-performance-'+Date.now(),'about:blank'],{stdio:'ignore'});
@@ -94,7 +94,7 @@ try{
    const g=rt.gui.getBoundingClientRect(),v=$('wamGuiViewport').getBoundingClientRect(),f=$('wamGuiFrame').getBoundingClientRect();
    return g.left>=v.left-.5&&g.right<=v.right+.5&&g.bottom<=v.bottom+.5&&Math.abs(g.width/g.height-1170/230)<.02&&Math.abs(f.width-g.width)<1&&$('wamGuiViewport').scrollWidth<=$('wamGuiViewport').clientWidth+1;
   })()`);
-  await check('transport remains visible at '+label,'$("stop").getBoundingClientRect().bottom<=innerHeight&&$("wamWorkspace").getBoundingClientRect().right<=innerWidth');
+  await check('transport remains visible at '+label,'$("play").getBoundingClientRect().bottom<=innerHeight&&$("wamWorkspace").getBoundingClientRect().right<=innerWidth');
   if(width===1000||width===390)await t.shot('fit-'+width);
   await t.eval('$("wamParameterToggle").click()');await wait(90);
   await check('editor refits beside parameters at '+label,'rt.gui.getBoundingClientRect().right<=$("wamGuiViewport").getBoundingClientRect().right+.5&&$("wamParameterPanel").getBoundingClientRect().height>0');
@@ -112,7 +112,7 @@ try{
  await check('the bundled effect editor keeps its complete native panel','(()=>{const g=wamHost.gui.rt.gui.getBoundingClientRect(),v=$("wamGuiViewport").getBoundingClientRect();return g.left>=v.left&&g.right<=v.right})()');
  await t.eval('closeWamEditor(true);openWamEditor(originalRef)');await until(()=>t.eval('wamHost.gui?.ref===originalRef'),'reopened synth');await wait(100);
  await check('reopening restores fitted layout without stale observers','wamHost.gui.fit&&wamHost.gui.rt.gui.getBoundingClientRect().right<=$("wamGuiViewport").getBoundingClientRect().right+.5');
- await t.key('F4');await check('F4 closes the editor and its layout observer','S.mode==="sequence"&&!wamHost.gui&&$("wamWorkspace").hidden');
+ await t.key('4');await check('4 closes the editor and its layout observer','S.mode==="sequence"&&!wamHost.gui&&$("wamWorkspace").hidden');
  await check('no browser errors or observer resize loops','errors.length===0');
  fs.writeFileSync(out+'/results.json',JSON.stringify({checks,audio:audioResult},null,2)+'\n');
  console.log('PASS '+checks.length+' WAM playability/layout checks; largest rendered onset '+Math.max(...audioResult.pulses.map(p=>p.onsetMs)).toFixed(2)+' ms');

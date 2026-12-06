@@ -25,7 +25,7 @@ try{
   const capture=new AudioWorkletNode(audio.ctx,id,{numberOfInputs:2}),silent=audio.ctx.createGain();silent.gain.value=0;audio.analyser.connect(capture,0,0);rt.node.env.connect(capture,0,1);capture.connect(silent).connect(audio.ctx.destination);
   const ready=new Promise(r=>capture.port.onmessage=()=>r());capture.port.postMessage('start');await ready;
   const notes=[],keys=[15,0,14,1,13,2,12,3,11,4,10,5,9,6,8,7];let prior=null;
-  const key=(type,index)=>dispatchEvent(new KeyboardEvent(type,{key:KEYS[index],code:'Key'+KEYS[index].toUpperCase(),bubbles:true,cancelable:true}));
+  const key=(type,index)=>dispatchEvent(new KeyboardEvent(type,{key:KEYS[index],code:PAD_KEY_CODES[index],bubbles:true,cancelable:true}));
   for(let n=0;n<32;n++){const index=keys[n%keys.length],on=audio.ctx.currentTime;key('keydown',index);notes.push({index,on,pitch:rt.node.currentNote,expected:instrument().pads[index].note});await new Promise(r=>setTimeout(r,4));if(prior!==null)key('keyup',prior);prior=index;await new Promise(r=>setTimeout(r,44))}
   if(prior!==null)key('keyup',prior);await new Promise(r=>setTimeout(r,80));const done=new Promise(r=>capture.port.onmessage=m=>r(m.data));capture.port.postMessage('stop');const data=await done;
   audio.analyser.disconnect(capture);rt.node.env.disconnect(capture);capture.disconnect();silent.disconnect();capture.port.close();

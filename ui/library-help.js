@@ -1,14 +1,19 @@
 const LIB_HELP=[
  ['Playing and transport',[
-  ['Q W E R T Y U I / A S D F G H J K','Play the 16 pads. The current A–D bank also plays while editing a sound.'],
-  ['Space / Play / Stop','Start or stop the sequence. In Library, Space plays or pauses the song preview. Text fields keep normal typing.'],
+  ['A S D F G H J K / Z X C V B N M ,','Play the 16 pads. The current A–D bank also plays while editing a sound.'],
+  ['Space / Play','Start or stop the sequence. In Library, Space plays or pauses the song preview. Text fields keep normal typing.'],
   ['REC / OVERDUB','REC replaces the selected track when its take starts; later passes overdub. OVERDUB adds notes and can add another instrument.'],
   ['AUTOMATION','Press the dot-marked AUTOMATION transport button, play, then move an outlined control in the Effects editor: CUTOFF, DRIVE, PAN, ECHO or REVERB. Track Pan on MAIN also records. The chosen Whole Instrument, One Pad or Track Effects target belongs to this track and sequence. Only the time you touch a control is overwritten; notes and preset settings stay intact. Releasing a control returns to its curve. Stop disarms; Undo restores one loop pass.'],
-  ['0 / Shift+0','Next or previous pad bank A–D.'],
-  ['[ / ]','Previous or next existing track.'],
-  ['+ / − / tempo wheel','Change the global tempo.'],
+  ['↑ / ↓ / A–D lights','Previous or next pad bank; click an indicator to choose it directly.'],
+  ['Q–I / O / P','Select an instrument in the current eight-slot rack bank. O goes to the previous set; P goes to the next. Navigation stops at the first and last sets. Moving between tracks brings up the matching group of eight quick keys, even when tracks share an instrument.'],
+  ['Command / Option','Tap Command alone for Record; tap Option or Alt alone for Overdub. Modifier combinations keep their normal behavior.'],
+  ['Control / Ctrl+Z / Command+Z','Tap Control alone or use the usual shortcut to Undo.'],
+  ['← / → / [ / ]','Previous or next existing track.'],
+  ['6 / 7 / 8','Solo, metronome settings and Track Mute beneath the track arrows.'],
+  ['9 / 0 / −','Main, Save song and Library.'],
+  ['+ / Shift+− / tempo wheel','Change the global tempo.'],
   ['MASTER / CLICK','MASTER changes the whole output. CLICK opens metronome mode, volume and count-in.'],
-  ['F1–F4 / MAIN','The four keys follow the labels below the LCD. F4 opens Help on MAIN and returns to MAIN from another view or dialog.']
+  ['1–4 / MAIN','The four keys follow the labels below the LCD. 4 opens Help on MAIN and returns to MAIN from another view or dialog.']
  ]],
  ['Library, names and saving',[
   ['Tabs / Back / ×','My Songs, My Sounds, Pals, Plug-ins and Help share one window. Left/Right switches a focused tab. Back returns to the previous Library tab; × closes. Your tab and scroll position are remembered.'],
@@ -35,7 +40,7 @@ const LIB_HELP=[
   ['Files versus sharing','A .ur808 file carries the musical data and sound settings. WAM instruments/effects also need their exact plug-in versions and assets from an available source. Making the original private does not remove copies already saved by someone else.']
  ]],
  ['Plug-ins',[
-  ['Instrument Editor / PLUG-IN','Load a WAM instrument or open its own interface. Synth-101 is included. The pad banks play its notes; editing is for the whole instrument. F4 returns to MAIN.'],
+  ['Instrument Editor / PLUG-IN','Load a WAM instrument or open its own interface. Synth-101 is included. The pad banks play its notes; editing is for the whole instrument. 4 returns to MAIN.'],
   ['Effects / PLUG-INS','Add up to four WAM effects to an instrument or track. Simple Distortion is included. Open, bypass, move or remove effects in the chain; plug-in effects run before the native effects.'],
   ['Library / Plug-ins','Add a public HTTPS WAM entry URL, usually ending in index.js. Add only code sources you trust. The plug-in must expose a compatible WAM 2 audio/state API. Legacy demo-page links cannot be loaded.'],
   ['Plug-in automation','Arm AUTOMATION and play. Move a supported control in the plug-in interface, or open PARAMETERS / AUTOMATION for the host sliders. Curves appear in the Piano Roll lower lane. Starting settings stay separate from track automation.'],
@@ -49,6 +54,7 @@ const LIB_HELP=[
   ['Piano Roll','SELECT drags a group selection. DRAW adds notes; Shift-drag selects while drawing. Note bodies move; end handles resize.'],
   ['Velocity / volume drawing','Choose VELOCITY or VOLUME in the lane below the grid. Click and drag across velocity stems to paint each note’s starting strength. VOLUME draws a continuous track-wide curve, including swells and fades during held notes. 100% keeps the track’s mix level; 0% silences it. The reset arrow clears the volume curve. One Undo restores a whole stroke. Mouse and touch both work.'],
   ['Effect curves','Recorded effects appear beside VELOCITY and VOLUME in the lower-lane selector, labelled by control and target. Choose one, then drag its blue curve with mouse or touch. The reset arrow clears that curve; Undo restores a stroke or reset. Knobs follow their curves during playback. Each track keeps independent curves even when it shares an instrument.'],
+  ['Alt + arrows','Nudge selected notes while plain arrows navigate banks and tracks. Add Shift to move a whole bar or octave.'],
   ['Copy / Cut / Paste','Ctrl/Command+A selects; C copies, X cuts, V pastes at the ruler cursor, and D duplicates. Clipboard notes can travel between tracks, sequences and songs with their sound data.'],
   ['Navigation / swing','The arrows beneath Sequence and Track step through existing items within Piano Roll. TIME ZOOM and KEY HEIGHT sit together in the inspector; on phones, open NOTES to reach them. Wheel scrolls pitches, Shift-wheel pans time, Ctrl-wheel zooms and touch pinch navigates. FOLLOW tracks playback. Swing is per track; loop bars are shared by every track in the sequence.'],
   ['Undo / Ctrl+Z','Undo restores musical edits, recording takes, note gestures and structural changes.']
@@ -59,7 +65,7 @@ const LIB_HELP=[
   ['Root / scale / filter','The three knobs below the envelopes set instrument root, scale and filter mode. In One Pad they set its note, chord and filter. Drag, wheel or use arrow keys; Home/End selects the limits.'],
   ['Modulation','Four routes connect LFO, note velocity or either envelope to pitch, cutoff, pan, drive, oscillator-two level or FM intensity. Amount sets depth and direction.'],
   ['Mono / poly','Mono uses the newest held note and returns to an older held note when the newest is released. Poly plays notes together.'],
-  ['Effects','F2 switches synthesis and effects. Pad effects feed instrument effects and then track effects. A muted track’s instrument can still be played live.']
+  ['Effects','2 switches synthesis and effects. Pad effects feed instrument effects and then track effects. A muted track’s instrument can still be played live.']
  ]]
 ];
 function renderLibraryHelp(root){

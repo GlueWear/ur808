@@ -1,0 +1,357 @@
+/* Bind the approved case and keycaps to the full studio, not the preview engine. */
+body.hardware-ui{--hardware-knob-size:44px;display:block;height:auto;min-height:100dvh;overflow-x:hidden;overflow-y:auto}
+.hardware-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.hardware-ui .device.machine:not(.notes-view){display:block;width:min(1184px,100%);height:auto;min-height:0;max-height:none;gap:0}
+.hardware-ui .device.machine:after{display:none}
+.machine .brandbar{height:auto;min-height:69px;padding-bottom:17px;margin:0}
+.machine .wordmark{font:800 58px/.87 var(--sans);letter-spacing:-4px;text-shadow:none;color:#333c32;white-space:nowrap}
+.machine .wordmark:before{display:none}
+.machine .wordmark .ur{display:inline;font:800 35px/.87 var(--sans);letter-spacing:-2.6px;margin:0;max-width:none;color:inherit;vertical-align:baseline}
+.machine .wordmark .dash{display:inline;font:400 40px/.87 var(--sans);letter-spacing:0;margin:0 1px 0 3px;max-width:none;color:inherit;vertical-align:5px}
+.machine .brand-copy{white-space:nowrap}
+.machine .top-actions .key{width:64px;height:37px;padding:0;font:600 11px var(--mono);letter-spacing:.3px}
+.machine .top-actions #mainView{background:linear-gradient(#bc6b4b,#a25135);color:#fff1dc;border-color:#875139;--key-bottom:#70452d}
+.machine .linkstate{font:7px var(--mono);letter-spacing:.6px;color:#58664e;margin-right:4px;white-space:nowrap}
+.machine .master-control{display:grid;grid-template-rows:none;grid-template-columns:var(--hardware-knob-size) 43px;align-items:center;gap:10px}
+.machine .header-tempo{grid-template-columns:var(--hardware-knob-size) 38px}
+.machine .master-control .knob{grid-column:auto;grid-row:auto}
+.machine .master-control .dial-info{grid-column:auto;grid-row:auto}
+.machine .knob i{display:none}
+.machine .knob{background:repeating-conic-gradient(from 0deg,#4b5447 0deg 5deg,#3a4337 6deg 10deg)}
+.machine .hardware-control-bay{margin-top:23px;grid-template-columns:minmax(0,1fr) 340px;column-gap:18px}
+.machine .hardware-display{min-width:0}
+.machine .display-unit{--view-width:60px;--view-gap:12px;--view-key-height:29px;grid-template-columns:60px minmax(0,1fr);column-gap:12px;min-height:0}
+.machine .view-selectors{position:relative;display:block;width:60px;height:auto;min-height:0;padding:0}
+.machine .view-selectors>button{position:absolute;left:0;right:0;top:auto;transform:translateY(-50%);width:100%;height:var(--view-key-height);min-height:0;padding:0 3px;font:400 11px/1.1 var(--sans);letter-spacing:.1px;text-shadow:none;color:#f0f0dc;overflow:clip}
+.machine .view-selectors>button:active{transform:translateY(calc(-50% + 3px))}
+.machine .view-selectors .bar-controls{position:absolute;left:0;right:0;height:var(--view-key-height);display:flex;gap:var(--view-key-gap,8px)}
+.machine .bar-controls button{display:flex;align-items:center;justify-content:center;flex:1;width:auto;height:var(--view-key-height);min-height:0;padding:0}
+.machine .screen-bezel{height:auto;min-height:0}
+.machine .screen.lcd{display:block;min-height:0;height:auto;gap:0;border-radius:0;border:0;padding:9px 11px 7px;background-color:#b6ccca;background-image:repeating-linear-gradient(0deg,#6b94950b 0,#6b94950b 1px,transparent 1px,transparent 3px);color:#263f43}
+.machine #lcdRegisters{display:block;min-height:0;flex:none;gap:0}
+.machine .lcd-register,.machine .lcd-status{display:grid;grid-template-columns:81px minmax(0,1fr) auto;align-items:center;gap:7px;height:37px;min-height:0;flex:none;padding:0 4px;margin:0 -4px;border:0;border-bottom:1px solid #38555825;color:#263f43}
+.machine .lcd-register.view-active{background:#395b5928;box-shadow:inset 3px 0 #37584f}
+.machine .lcd-register.view-active:before{display:none}
+.machine .register-label{font:8px var(--mono);letter-spacing:.3px;gap:4px;color:#38565a}
+.machine .register-label b{font:400 8px var(--mono);opacity:1}
+.machine .screen.lcd :is(#songTitle,#sequenceName,#trackName,#instrumentName),.machine .screen.lcd .inline-name-input{font:400 19px/1.15 var(--mono);letter-spacing:0;color:#263f43;max-width:100%;min-width:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.machine .screen.lcd .inline-name-input{padding:0 2px;border:1px solid #446a64;background:#e1f2df55;border-radius:0}
+.machine .lcd-song-details,.machine .lcd-sequence-details{margin:0;gap:9px}
+.machine #position{font:10px var(--mono);color:#38565a;margin:0}
+.machine .register-detail{font:7px var(--mono);color:#38565a;opacity:1}
+.machine .lcd-meter{position:relative;flex-direction:column;align-items:stretch;font:7px/1 var(--mono);color:#38565a;gap:1px;cursor:pointer}
+.machine .lcd-meter>span{display:block;letter-spacing:.4px}
+.machine .lcd-meter:after{content:"";position:absolute;right:9px;bottom:10px;width:5px;height:5px;border:solid #34595c;border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+.machine .lcd-meter select{appearance:none;width:76px;min-width:76px;max-width:none;height:26px;padding:0 20px 0 6px;border:1px solid #557b79;border-radius:3px;background:#dbece366;box-shadow:inset 0 1px #f0fff177;color:#203f43;font:500 18px/1 var(--mono);text-align:center;cursor:pointer}
+.machine .lcd-meter select:hover:not(:disabled){background:#e5f5e9aa;border-color:#294f53}
+.machine .lcd-meter select:focus-visible{outline:2px solid #254f55;outline-offset:2px}
+.machine .lcd-bars{font:7px var(--mono);color:#38565a;gap:4px}
+.machine .lcd-bars input{font:400 19px/1 var(--mono);width:36px;color:#263f43;border:0}
+.machine .lcd-bottom{display:flex;min-height:0;height:auto;margin-top:0;padding-top:7px;gap:6px;font:7px var(--mono);letter-spacing:.2px;color:#38565a}
+.machine .lcd-bottom #context{max-width:60%;font:7px var(--mono);color:inherit}
+.machine .lcd-bottom #hint{max-width:40%;font:6px var(--mono);color:inherit}
+.machine .softkeys{grid-column:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 3px 0 75px;padding:0}
+.machine .softkeys .key{height:34px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.machine .softkeys kbd{position:static;padding:0;border:0;background:none;box-shadow:none;color:inherit;font:600 9px/1 var(--mono);opacity:1}
+.machine .softkeys span{font:500 11px/1 var(--sans);letter-spacing:.1px;text-align:center;color:#283225}
+.machine .hardware-dial-bay{display:flex;flex-direction:column;position:relative;padding:0;min-width:0}
+.machine .controls{display:block;margin:0;padding:0;min-width:0;min-height:0;gap:0}
+.machine .controls #macros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px;padding:0 1px;min-width:0}
+.machine #macros .control{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;padding:0;min-width:0}
+.machine #macros .knob,.machine .master-unit .knob.master{width:var(--hardware-knob-size);height:var(--hardware-knob-size);border-width:1px}
+.machine #macros .control:nth-child(1) .knob{--cap:#6d899a}.machine #macros .control:nth-child(2) .knob{--cap:#89937a}.machine #macros .control:nth-child(3) .knob{--cap:#d9d4c1}.machine #macros .control:nth-child(4) .knob{--cap:#b76640}
+.machine #macros .control:nth-child(3) .knob:after{background-image:linear-gradient(#3d4837,#3d4837)}
+.machine #macros .control-info{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}
+.machine #macros .control-info span{font:500 10.5px/1.15 var(--sans);letter-spacing:.2px;color:#374330;white-space:nowrap}
+.machine #macros .control-info output{font:400 13px/1.1 var(--mono);height:auto;min-height:14px;margin:0;color:#263922;white-space:nowrap}
+.machine .hardware-dial-bay #viewNav{position:absolute;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px;left:0;top:92px;margin:0;padding:0;min-height:0}
+.machine .track-buttons{display:grid;grid-template-columns:32px 32px 54px 54px;gap:7px;min-height:0}
+.machine #viewNav .key{display:flex;align-items:center;justify-content:center;flex:none;width:32px;height:28px;min-height:0;padding:0;font:400 11px var(--mono)}
+.machine #viewNav .key.clear{width:54px;font:500 10px var(--sans);letter-spacing:.5px}
+.machine #viewNav>.etched{font:7px/1 var(--mono);color:#58624f;letter-spacing:1.1px;display:block;margin:0;padding:0}
+.machine .track-toggles{display:flex;flex-direction:row;gap:10px;margin-top:auto;padding-top:14px;align-items:center}
+.machine .track-toggles .key{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:0 1 105px;gap:3px;height:34px;min-width:0;padding:0;font:8px var(--mono)}
+.machine .track-toggles .button-key{font:400 8px/1 var(--mono);color:#f2efdf}
+.machine .track-toggles .switch-name{font:500 11px/1 var(--sans);display:flex;align-items:center;justify-content:center}
+.machine .track-toggles .led{margin-right:6px}
+.machine .track-toggles .key[aria-pressed=true]:after{display:none}
+.machine .rack{margin-top:25px;padding-top:16px}
+.machine .rack-heading{gap:10px}
+.machine .rack-heading .rack-page-key{margin-left:0}
+.machine .rack-key{height:49px;min-width:0;padding:0 8px;gap:7px;font-weight:400;flex-direction:row}
+.machine .rack-key .slot-number{font-size:21px;color:#fff5dd}
+.machine .rack-key .slot-name{color:#fff5dd;min-width:0;font-size:12px;line-height:1.15}
+.machine .rack-key .slot-name>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;overflow-wrap:anywhere}
+.machine .rack-key .slot-name small{font-size:8px;letter-spacing:.3px;color:#e6e8d8}
+.machine .hardware-performance{display:grid;grid-template-columns:minmax(0,1fr) 116px;grid-template-rows:auto auto auto;column-gap:23px;row-gap:0;margin-top:22px}
+.machine .performance-heading{grid-column:1;grid-row:1;margin-bottom:11px}
+.machine .keyboard-legends{grid-column:1;grid-row:3}
+.machine #padDeck{--row-offset:22px;display:grid;grid-column:1;grid-row:2;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(2,71px);gap:13px 10px;min-height:0;padding:13px calc(16px + var(--row-offset)) 17px 16px;border-radius:3px;overflow:visible;background:#969b8f}
+.machine #padDeck .pad{position:relative;min-width:0;min-height:0;width:auto;height:71px;display:block;align-items:normal;justify-content:normal;padding:0;border-radius:3px;border:1px solid #80856f;border-top-color:#e2e1cf;background:linear-gradient(120deg,#e6e1d2,#d8d3bf 70%);box-shadow:inset 0 1px #ffffec,inset 1px 0 #f9f4e1,inset -2px -3px #b2b69c,0 5px #727b65,0 6px 1px #3b4833;text-shadow:0 1px #fff7;color:#374030;transition:transform .06s,box-shadow .06s}
+.machine #padDeck .pad:nth-child(n+9){translate:var(--row-offset) 0}
+.machine #padDeck .pad .key-hint{position:absolute;left:9px;top:8px;bottom:auto;right:auto;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:none;font:400 22px/1 var(--mono);color:#374030;opacity:1}
+.machine #padDeck .pad .pad-number{position:absolute;top:9px;right:19px;left:auto;bottom:auto;margin:0;font:400 8px/1 var(--mono);color:#58634b;letter-spacing:0}
+.machine #padDeck .pad .pad-name{position:absolute;left:9px;right:8px;bottom:8px;top:auto;padding:0;margin:0;font:500 10.5px/1.2 var(--sans);letter-spacing:.1px;text-align:left;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#283225}
+.machine #padDeck .pad .pad-kind{display:none}
+.machine #padDeck .pad .pad-led{position:absolute;right:10px;top:10px;bottom:auto;width:4px;height:4px;background:#919a7a;border:0;border-radius:0;box-shadow:inset 0 1px 1px #55633c}
+.machine #padDeck .pad.selected{outline:1px solid #636f56;outline-offset:2px}
+.machine #padDeck .pad.firing,.machine #padDeck .pad.held,.machine #padDeck .pad:active{transform:translateY(4px);background:linear-gradient(#dfd7bd,#c8c3a3);box-shadow:inset 0 1px 2px #4e5e3f55,0 1px #727b65,0 2px 1px #3b4833}
+.machine #padDeck .pad.firing .pad-led,.machine #padDeck .pad.held .pad-led{background:#f6a255;box-shadow:0 0 5px #ffbc66}
+.machine .bank-module{display:grid;place-items:center;grid-column:2;grid-row:2;align-self:stretch;min-width:0;margin:0;padding:0}
+.machine .pad-navigation{position:relative;display:block;width:100%;margin:0;padding:0;min-width:0}
+.machine .pad-navigation>span{position:absolute;left:0;right:0;bottom:calc(100% + 11px);display:block;margin:0;text-align:center;font:500 11px/1.2 var(--sans);letter-spacing:.7px;color:#46533d}
+.machine #padBanks{display:grid;grid-template-columns:1fr;width:72px;max-width:calc(100% - 12px);margin:0 auto;gap:10px}
+.machine #padBanks .bank-light{display:grid;grid-template-columns:12px 8px;justify-content:space-between;align-items:center;gap:16px;width:100%;height:21px;min-width:0;padding:0 6px;margin:0;border:0;border-radius:0;background:none;box-shadow:none;transform:none;font:400 12px/1 var(--sans);color:#3d4d32;cursor:pointer}
+.machine #padBanks .bank-lamp{width:8px;height:5px}
+.machine #padBanks .bank-light:after{display:none}
+.machine #padBanks .bank-light.selected{background:none;box-shadow:none;color:#33482a;font-weight:500}
+.machine .transport{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto;margin-top:49px;gap:24px;min-height:0}
+.machine .transport-keys{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr);gap:11px;max-width:550px;height:auto;align-items:end}
+.machine .transport-keys>.transport-key{width:auto;height:43px;min-width:0;flex:initial;padding:0 10px;margin:0;font:500 10px var(--sans);letter-spacing:.3px}
+.machine .transport-keys>.transport-key.space{padding:0 14px;font-size:11px;gap:0}
+.machine .transport-keys>.transport-key.automation{margin-left:20px}
+.machine .transport-key i{font-style:normal}
+.machine .transport .modifier-key{display:flex;align-items:center;justify-content:center;gap:4px}
+.machine .transport .modifier-key b{font:400 16px/1 var(--sans)}
+.machine .transport .modifier-key span{font:400 9px/1 var(--mono);letter-spacing:0}
+.machine .transport-right{display:flex;position:relative;padding-right:calc(var(--arrow-width) + var(--undo-gap));height:var(--nav-key-height);gap:0;align-items:end}
+.machine .transport-right .undo-key{display:flex;flex:0 0 73px;width:73px;height:43px;min-height:0;flex-direction:column;gap:5px;align-items:center;justify-content:center;padding:0}
+.machine .transport-right .undo-key>span{font:500 9px/1 var(--sans);letter-spacing:.3px}
+.machine .transport-key.play.active{background:linear-gradient(#c9d2b6,#afbc96);border-color:#6b7365;color:#313834}
+.machine .transport-key.auto-record[aria-pressed=true]{background:linear-gradient(#c07d52,#a96039);color:#fff0d5}
+.machine .transport-key.record[aria-pressed=true]{background:#a9462d;color:#fff}
+.machine .vent{margin-top:13px}
+.machine #editorPanel{display:block;height:auto;min-height:280px;max-height:none;margin-top:22px;padding:12px 4px;overflow:visible}
+.machine #workspace{margin-top:22px;min-height:330px;max-height:none}
+.machine .editor-group .control-info{gap:2px}
+.machine .editor-group .control-info span{font-family:var(--sans);font-weight:400}
+.machine .editor-musical .control-info{gap:2px;align-items:flex-start}
+.machine .editor-musical .control-info span{font:500 11px/1.15 var(--sans);letter-spacing:.3px;color:#34432d}
+.machine .editor-musical .control-info output{font:500 16px/1.15 var(--mono);color:#20331f;white-space:normal;overflow:visible;text-overflow:clip}
+.machine .knob.automation-ready{outline:2px solid #7d9ca9;outline-offset:3px}
+.machine .knob.automation-writing{outline-color:#bd7443}
+body.hardware-ui.piano-open{height:100dvh;min-height:0;overflow:hidden;padding:14px}
+.hardware-ui .device.machine.notes-view{display:grid;max-width:1380px;width:min(1380px,100%);height:calc(100dvh - 28px);min-height:0;padding:16px 18px 12px;grid-template-rows:auto minmax(0,1fr) 102px;gap:10px}
+.machine.notes-view .hardware-control-bay,.machine.notes-view #instrumentRack,.machine.notes-view #performancePanel,.machine.notes-view .vent{display:none!important}
+.machine.notes-view .brandbar{min-height:54px;padding-bottom:10px}
+.machine.notes-view .transport{grid-row:3;margin:0;padding-top:52px;align-self:end}
+.machine.notes-view .piano-workspace{grid-row:2;min-height:0}
+@media(max-width:1000px){
+ .machine .wordmark{font-size:50px}.machine .wordmark .ur{font-size:30px}.machine .wordmark .dash{font-size:34px}
+ .machine .top-actions .key{width:60px;height:34px;font-size:10px}
+ .machine .master-control{grid-template-columns:var(--hardware-knob-size) 38px;gap:7px}
+ .machine .linkstate{display:none}
+ .machine .hardware-control-bay{grid-template-columns:minmax(0,1fr) 275px;column-gap:18px}
+ .machine .controls #macros{gap:9px}
+ .machine #macros .control-info span{font-size:9.5px;letter-spacing:.1px}.machine #macros .control-info output{font-size:12px}
+ .machine .rack-key{padding:0 6px;gap:6px}
+ .machine .rack-key .slot-name{font-size:10.5px}
+ .machine .transport-keys{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr);gap:7px}
+ .machine .transport-keys>.transport-key{padding:0 6px;font-size:9px}
+ .machine .transport-keys>.transport-key.space{padding:0 9px;font-size:10px}
+ .machine .transport-keys>.transport-key.automation{margin-left:8px}
+ .machine .transport .modifier-key span{display:none}.machine .transport .modifier-key b{font-size:14px}
+ .machine .transport-right .undo-key{flex-basis:43px;width:43px}
+}
+@media(max-width:760px){
+ .machine .top-actions .key{width:50px}
+ .machine .brand-copy{display:none}
+ .machine .master-control{grid-template-columns:var(--hardware-knob-size) 34px;gap:6px}
+ .machine .hardware-control-bay{grid-template-columns:minmax(0,1fr) 200px;gap:15px}
+ .machine .display-unit{--view-width:47px;--view-gap:8px;grid-template-columns:47px minmax(0,1fr);column-gap:8px}
+ .machine .view-selectors{width:47px}.machine .view-selectors>button{font-size:9px;padding:0 2px}
+ .machine .lcd-register,.machine .lcd-status{grid-template-columns:61px minmax(0,1fr) auto;gap:4px}
+ .machine .screen.lcd :is(#songTitle,#sequenceName,#trackName,#instrumentName),.machine .screen.lcd .inline-name-input{font-size:13px}
+ .machine .register-label{font-size:6px}.machine .register-label b{font-size:6px}
+ .machine .lcd-song-details,.machine .lcd-sequence-details{gap:5px}
+ .machine .register-detail{font-size:6px}.machine .lcd-bars input{font-size:16px;width:27px}
+ .machine .softkeys{margin-left:55px;gap:6px}
+ .machine .softkeys span{font-size:6px}.machine .softkeys kbd{font-size:7px}
+ .machine .controls #macros{gap:6px}.machine{--hardware-knob-size:35px}
+ .machine #macros .control-info span{font-size:8px;letter-spacing:0}.machine #macros .control-info output{font-size:10px}
+ .machine .track-buttons{grid-template-columns:27px 27px 47px 47px;gap:5px}.machine #viewNav .key{width:27px}.machine #viewNav .key.clear{width:47px;font-size:8px}
+ .machine .track-toggles{gap:6px}.machine .track-toggles .switch-name{font-size:9px}.machine .track-toggles .button-key{font-size:7px}
+ .machine .hardware-performance{grid-template-columns:minmax(0,1fr) 78px;gap:0 12px}
+ .machine #padDeck{--row-offset:13px;grid-template-rows:repeat(2,65px);gap:11px 6px;padding:11px calc(11px + var(--row-offset)) 14px 11px}
+ .machine #padDeck .pad{height:65px}.machine #padDeck .pad .key-hint{font-size:18px;left:6px;top:7px}.machine #padDeck .pad .pad-name{font-size:6px;left:6px;right:6px;bottom:8px}.machine #padDeck .pad .pad-number{display:none}
+ .machine .transport-right .undo-key{flex-basis:40px;width:40px}
+}
+@media(max-width:600px){
+ .machine .brandbar{min-height:46px;padding-bottom:10px;gap:8px}
+ .machine .wordmark{font-size:42px;letter-spacing:-3px}.machine .wordmark .ur{font-size:26px;letter-spacing:-2px}.machine .wordmark .dash{font-size:29px;vertical-align:3px;margin-left:1px}
+ .machine .top-actions .key{width:41px;height:29px;font-size:8px}
+ .machine .master-control,.machine .header-tempo{grid-template-columns:var(--hardware-knob-size);gap:3px;padding-left:5px;margin-left:0}
+ .machine .hardware-control-bay{grid-template-columns:1fr;gap:12px;margin-top:12px}
+ .machine .display-unit{--view-width:45px;--view-gap:8px;--view-key-height:23px;grid-template-columns:45px minmax(0,1fr)}
+ .machine .view-selectors{width:45px}.machine .view-selectors>button{font-size:8px;padding:0 2px;line-height:1.1}
+ .machine .view-selectors .bar-controls,.machine .bar-controls button{height:var(--view-key-height)}
+ .machine .screen.lcd{padding:7px 8px}.machine .lcd-register,.machine .lcd-status{height:31px;grid-template-columns:62px minmax(0,1fr) auto;gap:3px}
+ .machine .screen.lcd :is(#songTitle,#sequenceName,#trackName,#instrumentName),.machine .screen.lcd .inline-name-input{font-size:12px}
+ .machine .register-label{font-size:6.5px}.machine #position{font-size:9px}.machine .lcd-meter{font-size:6px}.machine .lcd-meter select{width:64px;min-width:64px;height:23px;padding:0 16px 0 5px;font-size:16px}.machine .lcd-meter:after{right:7px;bottom:9px;width:4px;height:4px}.machine .lcd-bars{font-size:5px;gap:2px}.machine .lcd-bars input{font-size:16px;width:23px}
+ .machine .lcd-bottom{padding-top:6px}.machine .lcd-bottom #context{font-size:5px;max-width:65%}.machine .lcd-bottom #hint{font-size:4px;max-width:35%}
+ .machine .softkeys{margin:8px 0 0 53px;gap:8px}.machine .softkeys .key{height:27px}.machine .softkeys span{font-size:8px}
+ .machine .hardware-dial-bay{display:grid;grid-template-columns:minmax(0,1fr) 79px;gap:0 12px}
+ .machine .controls{grid-column:1;grid-row:1}.machine .controls #macros{gap:10px;padding:0}
+ .machine #macros .control{gap:5px}.machine #macros .control-info{gap:1px}.machine #macros .control-info span{font-size:7.5px}.machine #macros .control-info output{font-size:11px;min-height:12px}
+ .machine .hardware-dial-bay #viewNav{position:static;grid-column:2;grid-row:1;align-self:start;gap:7px;align-items:center;display:flex;margin:0}
+ .machine .track-buttons{grid-template-columns:1fr 1fr;gap:6px;width:79px}
+ .machine #viewNav .key{width:100%;height:23px;min-height:0;font-size:10px}.machine #viewNav .key.clear{width:100%;height:23px;font-size:7px}.machine #viewNav>.etched{font-size:5px;letter-spacing:.4px}
+ .machine .track-toggles{grid-column:1/3;margin-top:10px;padding-top:0;gap:8px}.machine .track-toggles .key{height:25px;flex:0 1 64px;gap:2px}.machine .track-toggles .switch-name{font-size:8px}.machine .track-toggles .button-key{font-size:7px}
+ .machine .rack{margin-top:14px;padding-top:11px}
+ .machine .rack-key{height:31px;padding:0;justify-content:center;gap:0}.machine .rack-key .slot-name{display:none}
+ .machine .hardware-performance{grid-template-columns:minmax(0,1fr) 34px;gap:0 9px;margin-top:12px}
+ .machine .performance-heading{margin-bottom:8px}
+ .machine #padDeck{--row-offset:8px;grid-template-rows:repeat(2,49px);gap:8px 4px;padding:8px calc(7px + var(--row-offset)) 11px 7px}
+ .machine #padDeck .pad{height:49px}.machine #padDeck .pad .key-hint{font-size:16px;left:5px;top:6px}.machine #padDeck .pad .pad-name{font-size:6.5px;left:5px;right:5px;bottom:7px}.machine #padDeck .pad .pad-led{right:6px;top:8px;width:3px;height:3px}
+ .machine .keyboard-legends{font-size:4.8px;letter-spacing:0}
+ .machine .bank-module{margin:0;padding:0}
+ .machine .pad-navigation>span{bottom:calc(100% + 5px);font-size:6.5px;letter-spacing:0;line-height:1.2;text-align:center}
+ .machine #padBanks{width:28px;max-width:none;gap:6px}.machine #padBanks .bank-light{grid-template-columns:9px 6px;width:28px;height:15px;padding:0 1px;gap:5px;font-size:9.5px}
+ .machine #padBanks .bank-lamp{width:6px;height:4px}
+ .machine .transport{grid-template-columns:minmax(0,1fr) 131px;column-gap:6px;margin-top:28px}
+ .machine .transport-keys{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr);gap:4px}
+ .machine .transport-keys>.transport-key{height:38px;padding:0 2px;font-size:6.5px;letter-spacing:0}.machine .transport-keys>.transport-key.space{padding:0 2px;gap:2px}.machine .transport-keys>.transport-key.automation{margin-left:3px}
+ .machine .transport .modifier-key b{font-size:10px}.machine .transport-right .undo-key{flex-basis:26px;width:26px;height:38px}.machine .transport-right .undo-key>span{font-size:6px}
+ .machine .vent{margin-top:6px}
+ .machine #editorPanel{margin-top:16px;padding-top:5px}
+ .machine .editor-musical .control{flex-direction:column;align-items:center;gap:4px}
+ .machine .editor-musical .control-info{align-items:center;text-align:center}
+ .machine .editor-musical .control-info span{font-size:9px}
+ .machine .editor-musical .control-info output{font-size:13.5px}
+ .hardware-ui .device.machine.notes-view{height:calc(100dvh - 12px);padding:12px 9px 8px;grid-template-rows:auto minmax(0,1fr) 90px;gap:7px}
+ body.hardware-ui.piano-open{padding:6px}
+ .machine.notes-view .brandbar{min-height:46px;padding-bottom:8px}.machine.notes-view .transport{margin:0;padding-top:47px}
+}
+@media(max-width:380px){.machine .top-actions .key{width:32px;font-size:7px}.machine .wordmark{font-size:32px}.machine .wordmark .ur{font-size:20px}.machine .wordmark .dash{font-size:23px}}
+
+/* Keep the full editors within a stable frame; their existing scroll areas remain usable. */
+.machine .softkeys .key{background:linear-gradient(#e8e5d7,#cfcebd);border-color:#6b7365;box-shadow:inset 0 1px #ffffee,inset 1px 0 #ffffff60,inset -1px -1px #878f7970,0 3px #7a8173,0 4px 1px #3d463a9c;color:#313834}
+.machine .softkeys .key:active{box-shadow:inset 0 1px 2px #0003,0 1px 1px #3944319c}
+.machine .view-selectors>button[aria-pressed=true]{background:linear-gradient(#5d6957,#485744);border-color:#424b3f;color:#f5e2b9}
+.machine .screen.lcd .loop-length,.machine .screen.lcd .loop-length b{font:700 7px/1 var(--mono);color:#38565a}
+.machine #padDeck .pad .pad-led{left:auto}
+.machine .transport-keys>.transport-key.space{background:linear-gradient(#e8e5d7,#cfcebd);border-color:#6b7365;color:#313834}
+.machine .transport-keys>.transport-key.space.active{background:linear-gradient(#c9d2b6,#afbc96)}
+.machine .transport-key.record .modifier-key{color:#fff1d5}
+.machine .transport-key.overdub .modifier-key{color:#e2dfcd}
+.machine .transport-key.automation i{color:#b9633a}
+.hardware-ui .device.machine.expanded-view:not(.notes-view){display:grid;height:calc(100dvh - 72px);min-height:600px;grid-template-rows:auto auto minmax(0,1fr) 100px;gap:12px;overflow:hidden}
+.machine.expanded-view:not(.notes-view) .hardware-control-bay{margin-top:0}
+.machine.expanded-view:not(.notes-view) #instrumentRack,.machine.expanded-view:not(.notes-view) .vent{display:none!important}
+.machine.expanded-view:not(.notes-view) #editorPanel{min-height:0;max-height:none;height:100%;margin:0;padding:10px;overflow:auto;overscroll-behavior:contain}
+.machine.expanded-view:not(.notes-view) #workspace{min-height:0;max-height:none;height:100%;margin:0;overflow:auto;overscroll-behavior:contain}
+.machine.expanded-view:not(.notes-view) .transport{margin:0;padding-top:52px;align-self:end}
+.machine #editorPanel{background:#c6ccbb;border-color:#8d9880;box-shadow:inset 0 1px #eff0de}
+.machine .envelope-card{background:#d3d8c7;border-color:#94a087}
+.machine .kit-edit-pad{background:linear-gradient(#dddfcd,#c5ceb5);border-color:#929d84;box-shadow:inset 0 1px #f4f3df,0 2px #78886a55}
+.machine .kit-edit-pad.selected{background:#dac49c;border-color:#a88b5c}
+.machine .workspace-row{background:#ccd3bc}
+@media(max-width:1000px){.hardware-ui .device.machine.expanded-view:not(.notes-view){height:calc(100dvh - 57px)}}
+@media(max-width:600px){
+ .hardware-ui .device.machine.expanded-view:not(.notes-view){height:calc(100dvh - 21px);min-height:0;grid-template-rows:auto auto minmax(0,1fr) 90px;gap:10px}
+ .machine.expanded-view:not(.notes-view) .transport{padding-top:47px}
+ .machine.expanded-view:not(.notes-view) #editorPanel{padding:7px}
+}
+
+@media(min-width:1450px){.hardware-ui .device.machine.expanded-view:not(.notes-view){height:calc(100dvh - 100px)}}
+@media(min-width:601px) and (max-width:760px){.hardware-ui .device.machine.expanded-view:not(.notes-view){height:calc(100dvh - 49px)}}
+/* Preserve the WAM host's flex viewport so the author's full panel is scaled, not clipped. */
+.machine #editorPanel.wam-editor-active{display:flex;flex-direction:column;overflow:hidden}
+.machine.expanded-view:not(.notes-view) #editorPanel.wam-editor-active{overflow:hidden}
+@media(max-height:520px) and (min-width:601px){
+ body.hardware-ui.wam-open{padding:8px;min-height:0;height:100dvh;overflow:hidden}
+ .hardware-ui.wam-open .device.machine.editor-view{height:calc(100dvh - 16px);min-height:0;padding:8px 10px;grid-template-rows:108px minmax(0,1fr) 78px;gap:5px}
+ .wam-open .machine .brandbar{display:none}
+ .wam-open .machine .hardware-control-bay{display:block;margin:0}
+ .wam-open .machine .hardware-dial-bay{display:none}
+ .wam-open .machine .display-unit{--view-width:48px;--view-gap:8px;--view-key-height:14px;grid-template-columns:48px minmax(0,1fr);column-gap:8px}
+ .wam-open .machine .view-selectors{width:48px}.wam-open .machine .view-selectors>button{font-size:6px;line-height:1;padding:0 2px}
+ .wam-open .machine .screen-bezel{padding:5px 7px;border-width:1px}
+ .wam-open .machine .screen.lcd{padding:3px 7px}
+ .wam-open .machine .lcd-register,.wam-open .machine .lcd-status{height:15px;grid-template-columns:65px minmax(0,1fr) auto;gap:5px}
+ .wam-open .machine .screen.lcd :is(#songTitle,#sequenceName,#trackName,#instrumentName),.wam-open .machine .screen.lcd .inline-name-input{font-size:9px}
+ .wam-open .machine .register-label,.wam-open .machine .register-label b,.wam-open .machine .register-detail{font-size:6px}
+ .wam-open .machine .lcd-bottom{padding-top:2px;line-height:1}.wam-open .machine .lcd-bottom #context,.wam-open .machine .lcd-bottom #hint,.wam-open .machine .screen.lcd .loop-length,.wam-open .machine .screen.lcd .loop-length b{font-size:5px;line-height:1}
+ .wam-open .machine .lcd-bars input{font-size:9px;line-height:1;height:12px;width:22px}
+ .wam-open .machine .lcd-meter>span{display:none}
+ .wam-open .machine #sequenceMeter{width:54px;min-width:54px;height:14px;padding:0 13px 0 3px;font-size:11px;line-height:1}
+ .wam-open .machine .lcd-meter:after{right:6px;bottom:5px;width:3px;height:3px;border-width:0 1.5px 1.5px 0}
+ .wam-open .machine #position{font-size:8px}
+ .wam-open .machine .view-selectors .bar-controls,.wam-open .machine .bar-controls button{height:var(--view-key-height)}
+ .wam-open .machine .softkeys{margin:4px 0 0 56px;gap:8px}.wam-open .machine .softkeys .key{height:22px;gap:2px}.wam-open .machine .softkeys span{font-size:6px}.wam-open .machine .softkeys kbd{font-size:6px}
+ .wam-open .machine #editorPanel.wam-editor-active{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto minmax(0,1fr) auto;gap:3px 8px;padding:5px 7px;min-height:0}
+ .wam-open .machine .editor-musical .control{flex-direction:row;align-items:center;gap:4px}
+ .wam-open .machine .editor-musical .control-info{align-items:flex-start;text-align:left}
+ .wam-open .machine .editor-musical .control-info span{font-size:8px}
+ .wam-open .machine .editor-musical .control-info output{font-size:11px}
+ .wam-open .machine .transport{--nav-key-height:33px;--nav-row-gap:6px;margin:0;padding-top:40px;grid-row:3}
+ .wam-open .machine .transport-keys>.transport-key,.wam-open .machine .transport-right .undo-key{height:33px}
+}
+/* Compact only the host context when a plug-in needs the room on a smaller screen. */
+@media(min-width:601px) and (max-width:1000px) and (min-height:521px) and (max-height:850px){
+ .wam-open .machine .hardware-control-bay{display:block}
+ .wam-open .machine .hardware-dial-bay{display:none}
+ .wam-open .machine .display-unit{--view-key-height:21px}
+ .wam-open .machine .screen-bezel{padding:6px 8px;border-width:1px}
+ .wam-open .machine .screen.lcd{padding:6px 9px}
+ .wam-open .machine .lcd-register,.wam-open .machine .lcd-status{height:24px}
+ .wam-open .machine .lcd-meter>span{display:none}
+ .wam-open .machine #sequenceMeter{width:68px;min-width:68px;height:22px;padding:0 17px 0 5px;font-size:16px}
+ .wam-open .machine .lcd-meter:after{right:7px;bottom:8px;width:4px;height:4px}
+ .wam-open .machine .screen.lcd :is(#songTitle,#sequenceName,#trackName,#instrumentName),.wam-open .machine .screen.lcd .inline-name-input{font-size:14px}
+ .wam-open .machine .lcd-bottom{padding-top:4px}
+ .wam-open .machine .softkeys{margin-top:8px}.wam-open .machine .softkeys .key{height:27px}
+ .wam-open .machine .view-selectors>button{font-size:8px}
+ .wam-open .machine .view-selectors .bar-controls,.wam-open .machine .bar-controls button{height:var(--view-key-height)}
+}
+@media(max-width:600px){
+ .wam-open .machine .hardware-control-bay{display:block}
+ .wam-open .machine .hardware-dial-bay{display:none}
+}
+.machine #editorPanel.wam-editor-active{gap:0}
+/* Reserve usable note space on smaller phones and short landscape screens. */
+@media(max-width:600px) and (max-height:700px){
+ .machine.editor-view .hardware-control-bay{display:block}
+ .machine.editor-view .hardware-dial-bay{display:none}
+ .machine.notes-view .brandbar{min-width:0;min-height:34px;padding-bottom:3px;gap:6px}
+ .machine.notes-view .wordmark{font-size:32px}.machine.notes-view .wordmark .ur{font-size:20px}.machine.notes-view .wordmark .dash{font-size:23px}
+ .machine.notes-view .top-actions{gap:4px}
+ .machine.notes-view .top-actions .key{width:32px;height:26px;font-size:5.5px}
+ .machine.notes-view .master-control{grid-template-columns:var(--hardware-knob-size);gap:3px;width:auto}
+
+ .machine.notes-view .master-control .dial-info{font-size:5px}
+ .machine.notes-view .master-control output{font-size:7px}
+ .hardware-ui .device.machine.notes-view{grid-template-rows:auto minmax(0,1fr) 78px}
+ .machine.notes-view .transport{--nav-key-height:33px;--nav-row-gap:6px;padding-top:40px}
+ .machine.notes-view .transport-keys>.transport-key,.machine.notes-view .transport-right .undo-key{height:33px}
+ .machine.notes-view .transport-right{height:33px}
+}
+@media(max-height:500px) and (min-width:601px){
+ body.hardware-ui.piano-open{padding:0}
+ .hardware-ui .device.machine.notes-view{height:100dvh;padding:0;grid-template-rows:minmax(0,1fr) 78px;gap:3px}
+ .machine.notes-view .piano-workspace{grid-row:1}
+ .machine.notes-view .transport{--nav-key-height:33px;--nav-row-gap:6px;grid-row:2;padding:40px 9px 0}
+ .machine.notes-view .transport-keys>.transport-key,.machine.notes-view .transport-right .undo-key{height:33px}
+ .machine.notes-view .transport-right{height:33px}
+}
+
+/* Track mute belongs directly beneath the track navigation pair. */
+.machine #viewNav .track-mute{grid-column:1/3;grid-row:2;width:100%;gap:7px;font:500 10px var(--sans);color:#f4f0de}
+.machine #viewNav .track-mute .button-key{font:9px var(--mono)}
+.machine #viewNav .track-mute .switch-name{display:flex;align-items:center;gap:5px}
+.machine #viewNav .track-mute[aria-pressed=true]{background:#9a5537;color:#fff4df}
+.machine #viewNav .track-mute:after{display:none}
+.machine .view-selectors .chevron{border-color:#f3eed8}
+.machine .top-actions .hint{font:8px/1 var(--mono);opacity:1;color:inherit}
+@media(max-width:1000px){.machine .header-tempo{grid-template-columns:var(--hardware-knob-size) 34px}.machine.notes-view .brand-copy{display:none}}
+@media(max-width:760px){.machine .header-tempo{grid-template-columns:var(--hardware-knob-size) 29px}}
+@media(max-width:600px){
+ .machine .header-tempo{grid-template-columns:var(--hardware-knob-size)}
+ .machine #viewNav .track-mute{grid-row:2;height:23px;font-size:8px;gap:5px}
+ .machine #viewNav .track-mute .button-key{font-size:7px}
+ .machine #viewNav .key.clear{grid-row:3}
+ .machine .top-actions .hint{font-size:5px}
+ .machine .softkeys .key{height:31px;gap:2px}
+ .machine .rack-key .slot-number{font-size:18px}
+ .machine .transport-keys>.transport-key.space{font-size:7px}
+}

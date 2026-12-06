@@ -1,4 +1,4 @@
-// Host chrome stays outside the plug-in's own GUI. F4 always returns to MAIN.
+// Host chrome stays outside the plug-in's own GUI. 4 always returns to MAIN.
 let wamPickerTarget=null,wamEditorToken=0,wamParameterControls=[],wamUiBusy=false,wamURLDraft='',wamLibraryAdding=false,wamMount=null,wamAutoAttempt=null;
 function renderWamStatus(){const node=$('wamStatus');if(!node)return;node.hidden=!wamHost.loading&&!wamHost.warming&&!wamHost.error;node.dataset.kind=wamHost.error?'error':'info';$('wamStatusText').textContent=wamHost.loading||wamHost.warming?'Loading plug-ins…':wamHost.error;$('wamRetry').hidden=!!(wamHost.loading||wamHost.warming)}
 function wamTarget(){return S.scope==='track'?track():instrument()}
@@ -10,7 +10,7 @@ function renderWamEditorControls(){
  else{$('editorGroups').hidden=false;$('designFilterField').hidden=false;$('openModulation').hidden=false}
 }
 function openWamPicker(target='instrument',newInstrument=false){
- if(S.preview)return;finishAutomationRecording();releaseAll();wamPickerTarget={kind:target,project:S.session,inst:S.inst,track:track(),seq:sequence(),scope:S.scope,newInstrument};$('wamPickerTitle').textContent=target==='effect'?'Add effect':'Load plug-in instrument';$('wamSourceURL').value='';$('wamPickerError').textContent='';renderWamPicker();$('wamPicker').showModal();
+ if(S.preview)return;finishAutomationRecording();releaseAll();wamPickerTarget={kind:target,project:S.session,inst:S.inst,track:track(),seq:sequence(),scope:S.scope,newInstrument,rackSlot:newInstrument&&$('browser').open?S.loadTarget?.rackSlot:null};$('wamPickerTitle').textContent=target==='effect'?'Add effect':'Load plug-in instrument';$('wamSourceURL').value='';$('wamPickerError').textContent='';renderWamPicker();$('wamPicker').showModal();
 }
 function renderWamPicker(){
  const root=$('wamPickerList');root.replaceChildren();const kind=wamPickerTarget?.kind||'instrument';for(const ref of wamHost.available.filter(p=>p.kind===kind)){const row=el('article','wam-package-row'),info=el('div');info.append(el('strong','',ref.name),el('small','',ref.version+' · '+(wamHost.isBundled(ref)?'INCLUDED':new URL(ref.url).host)));const load=button(kind==='effect'?'ADD EFFECT':'LOAD INSTRUMENT',()=>loadWamChoice(ref),'accent-button');load.disabled=wamUiBusy;row.append(info,load);root.append(row)}
@@ -25,7 +25,7 @@ async function loadWamChoice(source){
   if(target.project!==S.session||target!==wamPickerTarget||!$('wamPicker').open)throw Error('Plug-in loading cancelled.');
   finishAutomationRecording();closeWamEditor();stop();rememberUndo();
   if(target.kind==='instrument'){
-   let index=target.newInstrument?-1:target.inst;if(index<0){index=S.session.instruments.findIndex(i=>!i);if(index<0)throw Error('The song holds 64 instruments.');S.session.instruments[index]=makeSound('Analog Sun');S.memory[index]={bank:0,pad:0}}
+   let index=target.newInstrument?-1:target.inst;if(index<0){index=emptyHardwareSlot(target.rackSlot);if(index<0)throw Error('The song holds 64 instruments.');S.session.instruments[index]=makeSound('Analog Sun');S.memory[index]={bank:0,pad:0}}
    const i=S.session.instruments[index];const prior=i.wam;if(prior)removeWamAutomation(prior.uid,'instrument',index);i.wam=ref;i.kind='melodic';i.name=ref.name;i.mode=ref.id==='com.sequencerParty.synth101'?'mono':'poly';i.pads.forEach(p=>{p.patch=null;p.fx=null});retune(i);S.inst=index;if(!track())ensureTrack();track().instrument=index;S.scope='instrument';S.editorView='sound';S.rollLayer=index;
   }else{
    const owner=target.scope==='track'?target.track:S.session.instruments[target.inst];if(!owner)throw Error('Choose an instrument or track first.');if((owner.plugins?.length||0)>=WAM_CHAIN_LIMIT)throw Error('This chain already has four plug-ins.');owner.plugins??=[];owner.plugins.push(ref);S.scope=target.scope==='track'?'track':'instrument';S.editorView='fx';

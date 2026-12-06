@@ -322,13 +322,13 @@ $('rollNoteLength').onchange=()=>editGuard(()=>{const beat=PPQ*4/S.session.meter
 $('rollNoteStart').onchange=()=>{const notes=selectedNotes(),first=notes.find(n=>n.id===S.selectedEvent)||notes[0];if(!first)return;editRollNotes(list=>{const beat=PPQ*4/S.session.meter.unit,desired=Math.round((+$('rollNoteStart').value-1)*beat),delta=clamp(desired-first.tick,-Math.min(...list.map(n=>n.tick)),sequenceTicks(S.session,sequence())-1-Math.max(...list.map(n=>n.tick)));for(const note of list)note.tick+=delta});$('rollNoteStart').blur()};
 $('rollNotePitch').onchange=()=>{const notes=selectedNotes(),first=notes.find(n=>n.id===S.selectedEvent)||notes[0];if(!first)return;const kit=S.session.instruments[first.inst]?.kind==='kit';editRollNotes(list=>{const desired=+$('rollNotePitch').value,key=kit?'pad':'note',delta=clamp(desired-first[key],(kit?0:12)-Math.min(...list.map(n=>n[key])),(kit?63:127)-Math.max(...list.map(n=>n[key])));for(const note of list){note[key]+=delta;if(kit)note.note=S.session.instruments[note.inst].pads[note.pad].note}});$('rollNotePitch').blur()};
 addEventListener('keydown',e=>{
- if(S.mode!=='track'||document.querySelector('dialog[open]')||e.target.closest('input,select,textarea,[contenteditable=true]'))return;
+ if(e.defaultPrevented||S.mode!=='track'||document.querySelector('dialog[open]')||e.target.closest('input,select,textarea,[contenteditable=true]'))return;
  if((e.ctrlKey||e.metaKey)&&['KeyC','KeyX','KeyV'].includes(e.code)){e.preventDefault();if(!e.repeat)({KeyC:copyRollNotes,KeyX:cutRollNotes,KeyV:pasteRollNotes})[e.code]();return}
  if((e.ctrlKey||e.metaKey)&&e.code==='KeyA'){e.preventDefault();selectAllRollNotes();return}
  if((e.ctrlKey||e.metaKey)&&e.code==='KeyD'){e.preventDefault();duplicateRollNotes();return}
  if(['Delete','Backspace'].includes(e.key)){e.preventDefault();deleteSelected();return}
  if(['PageUp','PageDown'].includes(e.key)){e.preventDefault();S.rollBase=clamp(S.rollBase+(e.key==='PageUp'?12:-12),12,116);requestRender();return}
- if(e.ctrlKey||e.metaKey||e.altKey||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
+ if(e.ctrlKey||e.metaKey||!e.altKey||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
  e.preventDefault();editRollNotes(notes=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const amount=(e.shiftKey?ticksPerBar(S.session):S.rollSnap||60)*(e.key==='ArrowLeft'?-1:1),delta=clamp(amount,-Math.min(...notes.map(n=>n.tick)),sequenceTicks(S.session,sequence())-1-Math.max(...notes.map(n=>n.tick)));for(const n of notes)n.tick+=delta}else{const drum=S.session.instruments[S.rollLayer]?.kind==='kit',key=drum?'pad':'note',amount=(e.shiftKey&&!drum?12:1)*(e.key==='ArrowUp'?(drum?-1:1):(drum?1:-1)),delta=clamp(amount,(drum?0:12)-Math.min(...notes.map(n=>n[key])),(drum?63:127)-Math.max(...notes.map(n=>n[key])));for(const n of notes){n[key]+=delta;if(drum)n.note=S.session.instruments[n.inst].pads[n.pad].note}}});
 });
 addEventListener('blur',()=>cancelRollInteraction(true));
