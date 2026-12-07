@@ -11,6 +11,9 @@ body.hardware-ui{--hardware-knob-size:44px;display:block;height:auto;min-height:
 .machine .brand-copy{white-space:nowrap}
 .machine .top-actions .key{width:64px;height:37px;padding:0;font:600 11px var(--mono);letter-spacing:.3px}
 .machine .top-actions #mainView{background:linear-gradient(#bc6b4b,#a25135);color:#fff1dc;border-color:#875139;--key-bottom:#70452d}
+/* MAIN keeps the same raised key edge and drop shadow as SAVE and LIBRARY, in its own colour, and sinks the same way when pressed. */
+.machine .top-actions #mainView,.machine .top-actions #mainView[aria-pressed=true]{box-shadow:inset 0 1px #d98d6c,inset 1px 0 #ffffff26,inset -1px -1px #5c2c1a70,0 3px 0 var(--key-bottom),0 4px 1px #3d463a9c}
+.machine .top-actions #mainView:active,.machine .top-actions #mainView.held{box-shadow:inset 0 1px 2px #0005,0 0 0 var(--key-bottom),0 1px 1px #3944319c}
 .machine .linkstate{font:7px var(--mono);letter-spacing:.6px;color:#58664e;margin-right:4px;white-space:nowrap}
 .machine .master-control{display:grid;grid-template-rows:none;grid-template-columns:var(--hardware-knob-size) 43px;align-items:center;gap:10px}
 .machine .header-tempo{grid-template-columns:var(--hardware-knob-size) 38px}
@@ -128,8 +131,8 @@ body.hardware-ui{--hardware-knob-size:44px;display:block;height:auto;min-height:
 .machine .editor-musical .control-info{gap:2px;align-items:flex-start}
 .machine .editor-musical .control-info span{font:500 11px/1.15 var(--sans);letter-spacing:.3px;color:#34432d}
 .machine .editor-musical .control-info output{font:500 16px/1.15 var(--mono);color:#20331f;white-space:normal;overflow:visible;text-overflow:clip}
-.machine .knob.automation-ready{outline:2px solid #7d9ca9;outline-offset:3px}
-.machine .knob.automation-writing{outline-color:#bd7443}
+.machine .knob.automation-ready,.machine #pitchWheel.automation-ready{outline:2px solid #7d9ca9;outline-offset:3px}
+.machine .knob.automation-writing,.machine #pitchWheel.automation-writing{outline-color:#bd7443}
 body.hardware-ui.piano-open{height:100dvh;min-height:0;overflow:hidden;padding:14px}
 .hardware-ui .device.machine.notes-view{display:grid;max-width:1380px;width:min(1380px,100%);height:calc(100dvh - 28px);min-height:0;padding:16px 18px 12px;grid-template-rows:auto minmax(0,1fr) 102px;gap:10px}
 .machine.notes-view .hardware-control-bay,.machine.notes-view #instrumentRack,.machine.notes-view #performancePanel,.machine.notes-view .vent{display:none!important}
@@ -335,20 +338,22 @@ body.hardware-ui.piano-open{height:100dvh;min-height:0;overflow:hidden;padding:1
  .machine.notes-view .transport-right{height:33px}
 }
 
-/* Track mute belongs directly beneath the track navigation pair. */
-.machine #viewNav .track-mute{grid-column:1/3;grid-row:2;width:100%;gap:7px;font:500 10px var(--sans);color:#f4f0de}
-.machine #viewNav .track-mute .button-key{font:9px var(--mono)}
-.machine #viewNav .track-mute .switch-name{display:flex;align-items:center;gap:5px}
-.machine #viewNav .track-mute[aria-pressed=true]{background:#9a5537;color:#fff4df}
-.machine #viewNav .track-mute:after{display:none}
+/* Track mute belongs directly beneath the track navigation pair; solo sits beside it, beneath CLEAR and DELETE. Both turn red when on. */
+.machine #viewNav :is(.track-mute,.track-solo){grid-column:1/3;grid-row:2;width:100%;gap:7px;font:500 10px var(--sans);color:#f4f0de}
+.machine #viewNav .track-solo{grid-column:3/5}
+.machine #viewNav :is(.track-mute,.track-solo) .button-key{font:9px var(--mono)}
+.machine #viewNav :is(.track-mute,.track-solo) .switch-name{display:flex;align-items:center;gap:5px}
+.machine #viewNav :is(.track-mute,.track-solo)[aria-pressed=true]{background:#9a5537;color:#fff4df}
+.machine #viewNav :is(.track-mute,.track-solo):after{display:none}
 .machine .view-selectors .chevron{border-color:#f3eed8}
 .machine .top-actions .hint{font:8px/1 var(--mono);opacity:1;color:inherit}
 @media(max-width:1000px){.machine .header-tempo{grid-template-columns:var(--hardware-knob-size) 34px}.machine.notes-view .brand-copy{display:none}}
 @media(max-width:760px){.machine .header-tempo{grid-template-columns:var(--hardware-knob-size) 29px}}
 @media(max-width:600px){
  .machine .header-tempo{grid-template-columns:var(--hardware-knob-size)}
- .machine #viewNav .track-mute{grid-row:2;height:23px;font-size:8px;gap:5px}
- .machine #viewNav .track-mute .button-key{font-size:7px}
+ .machine #viewNav :is(.track-mute,.track-solo){grid-row:2;height:23px;font-size:8px;gap:5px}
+ .machine #viewNav .track-solo{grid-column:1/3;grid-row:4}
+ .machine #viewNav :is(.track-mute,.track-solo) .button-key{font-size:7px}
  .machine #viewNav .key.clear{grid-row:3}
  .machine .top-actions .hint{font-size:5px}
  .machine .softkeys .key{height:31px;gap:2px}

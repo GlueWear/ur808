@@ -21,20 +21,23 @@ let projectSerial=0;
 const projectId=prefix=>prefix+'-'+Date.now().toString(36)+'-'+(++projectSerial).toString(36)+'-'+Math.random().toString(36).slice(2,7);
 const percent=v=>Math.round(v/10)+'%';
 const VOLUME_POINT_LIMIT=1024;
-const AUTO_PARAMS=['tone','drive','pan','echo','space'],AUTO_LABELS={tone:'CUTOFF',drive:'DRIVE',pan:'PAN',echo:'ECHO',space:'REVERB'},AUTO_LANE_LIMIT=64;
+const AUTO_PARAMS=['tone','drive','pan','echo','space','pitchBend'],AUTO_LABELS={tone:'CUTOFF',drive:'DRIVE',pan:'PAN',echo:'ECHO',space:'REVERB',pitchBend:'PITCH BEND'},AUTO_LANE_LIMIT=64;
+const BEND_CENTER=8192,BEND_MAX=16383,TEMPO_TICK_LIMIT=38000000000;
+const automationMaximum=a=>a?.param==='pitchBend'?BEND_MAX:1000;
+const bendSemitones=(value,range=2)=>(value-BEND_CENTER)/(value<BEND_CENTER?8192:8191)*range;
 function automationKey(a){return[a.target,a.inst??'-',a.pad??'-',a.param].join(':')}
 function normalizeAutomation(rows,limit,sounds){
  if(!Array.isArray(rows)||rows.length>AUTO_LANE_LIMIT)throw Error('Invalid automation lanes');const keys=new Set;
- return rows.map(a=>{if(!a||Array.isArray(a)||Object.keys(a).length!==7||!['target','inst','pad','param','base','points','v'].every(k=>Object.hasOwn(a,k))||a.v!==1||!['track','instrument','pad'].includes(a.target)||!(AUTO_PARAMS.includes(a.param)||wamParameter(a.param))||!Number.isInteger(a.base)||a.base<0||a.base>1000)throw Error('Invalid automation lane');
+ return rows.map(a=>{if(!a||Array.isArray(a)||Object.keys(a).length!==7||!['target','inst','pad','param','base','points','v'].every(k=>Object.hasOwn(a,k))||a.v!==1||!['track','instrument','pad'].includes(a.target)||!(AUTO_PARAMS.includes(a.param)||wamParameter(a.param))||!Number.isInteger(a.base)||a.base<0||a.base>automationMaximum(a)||a.param==='pitchBend'&&a.target!=='track')throw Error('Invalid automation lane');
   if(a.target==='track'){if(a.inst!==null||a.pad!==null)throw Error('Invalid track automation target')}
   else if(!Number.isInteger(a.inst)||a.inst<0||a.inst>63||!sounds[a.inst]||(a.target==='pad'?!Number.isInteger(a.pad)||a.pad<0||a.pad>63:a.pad!==null))throw Error('Invalid instrument automation target');
-  const key=automationKey(a);if(keys.has(key)||!a.points?.length)throw Error('Duplicate or empty automation lane');keys.add(key);return{v:1,target:a.target,inst:a.inst,pad:a.pad,param:a.param,base:a.base,points:normalizeVolume(a.points,limit)};
+  const key=automationKey(a);if(keys.has(key)||!a.points?.length)throw Error('Duplicate or empty automation lane');keys.add(key);return{v:1,target:a.target,inst:a.inst,pad:a.pad,param:a.param,base:a.base,points:normalizeVolume(a.points,limit,automationMaximum(a))};
  });
 }
 function trimTrackAutomation(t,limit){for(const a of t.automation||[]){const row={volume:a.points};trimTrackVolume(row,limit);a.points=row.volume}}
 function automationLane(t,a){const key=automationKey(a);return t?.automation?.find(row=>automationKey(row)===key)}
 function writeAutomation(t,a,start,end,limit){
- const current=automationLane(t,a),lane=current?{...current}:{v:1,target:a.target,inst:a.inst,pad:a.pad,param:a.param,base:a.base,points:[{tick:0,value:a.base},{tick:limit,value:a.base}]};lane.points=paintVolume(lane.points,start,end,limit);
+ const current=automationLane(t,a),lane=current?{...current}:{v:1,target:a.target,inst:a.inst,pad:a.pad,param:a.param,base:a.base,points:[{tick:0,value:a.base},{tick:limit,value:a.base}]};lane.points=paintVolume(lane.points,start,end,limit,automationMaximum(a));
  const next=(t.automation||[]).slice(),index=next.findIndex(row=>automationKey(row)===automationKey(a));if(index>=0)next[index]=lane;else{if(next.length>=AUTO_LANE_LIMIT)throw Error('This track has too many automation lanes');next.push(lane)}return next;
 }
 function volumeAt(points,tick){
@@ -42,19 +45,41 @@ function volumeAt(points,tick){
  let lo=0,hi=points.length-1;while(lo<hi){const mid=Math.ceil((lo+hi)/2);if(points[mid].tick<=tick)lo=mid;else hi=mid-1}
  const a=points[lo],b=points[lo+1];return b?a.value+(b.value-a.value)*(tick-a.tick)/(b.tick-a.tick):a.value;
 }
-function normalizeVolume(points,limit){
+function normalizeVolume(points,limit,maximum=1000,minimum=0){
  if(!Array.isArray(points)||points.length>VOLUME_POINT_LIMIT)throw Error('Invalid track volume curve');let last=-1;
- return points.map(p=>{if(!p||Array.isArray(p)||Object.keys(p).length!==2||!Object.hasOwn(p,'tick')||!Object.hasOwn(p,'value')||!Number.isInteger(p.tick)||p.tick<=last||p.tick<0||p.tick>limit||!Number.isInteger(p.value)||p.value<0||p.value>1000)throw Error('Invalid track volume point');last=p.tick;return{tick:p.tick,value:p.value}});
+ return points.map(p=>{if(!p||Array.isArray(p)||Object.keys(p).length!==2||!Object.hasOwn(p,'tick')||!Object.hasOwn(p,'value')||!Number.isInteger(p.tick)||p.tick<=last||p.tick<0||p.tick>limit||!Number.isInteger(p.value)||p.value<minimum||p.value>maximum)throw Error('Invalid track volume point');last=p.tick;return{tick:p.tick,value:p.value}});
 }
 function trimTrackVolume(t,limit){if(t.volume?.some(p=>p.tick>limit)){const value=Math.round(volumeAt(t.volume,limit));t.volume=t.volume.filter(p=>p.tick<limit);t.volume.push({tick:limit,value})}if(t.automation)trimTrackAutomation(t,limit)}
-function paintVolume(points,a,b,limit){
+function paintVolume(points,a,b,limit,maximum=1000){
  const old=points?.length?points:[{tick:0,value:1000},{tick:limit,value:1000}],left=Math.min(a.tick,b.tick),right=Math.max(a.tick,b.tick),rows=old.filter(p=>p.tick<left||p.tick>right).map(p=>({...p}));
  // Short edge ramps avoid clicks while leaving the rest of the curve intact.
  for(const tick of [Math.max(0,left-12),Math.min(limit,right+12)])if(tick<left||tick>right)rows.push({tick,value:Math.round(volumeAt(old,tick))});
  rows.push({...a},{...b});const unique=[...new Map(rows.map(p=>[p.tick,p])).values()].sort((a,b)=>a.tick-b.tick),simple=[];
  for(const p of unique){simple.push(p);while(simple.length>2){const [a,b,c]=simple.slice(-3),line=a.value+(c.value-a.value)*(b.tick-a.tick)/(c.tick-a.tick);if(Math.abs(b.value-line)>1)break;simple.splice(simple.length-2,1)}}
- return normalizeVolume(simple,limit);
+ return normalizeVolume(simple,limit,maximum);
 }
+// Tempo points are MIDI-style changes: the new BPM holds until the next point.
+function startingTempo(project){return project.tempo?.[0]?.tick===0?project.tempo[0].value:project.bpm}
+function makeTempoClock(project,loop=0){
+ const rows=[{tick:0,value:project.bpm,seconds:0}];for(const p of project.tempo||[]){if(loop&&p.tick>=loop)break;if(!p.tick)rows[0].value=p.value;else rows.push({tick:p.tick,value:p.value,seconds:0})}
+ for(let n=1;n<rows.length;n++){const a=rows[n-1],b=rows[n];b.seconds=a.seconds+(b.tick-a.tick)*60/a.value/PPQ}
+ const clock={rows,loop,loopSeconds:0};if(loop)clock.loopSeconds=tempoSeconds(clock,loop,true);return clock;
+}
+function tempoSegment(rows,value,key){let lo=0,hi=rows.length-1;while(lo<hi){const mid=Math.ceil((lo+hi)/2);if(rows[mid][key]<=value)lo=mid;else hi=mid-1}return rows[lo]}
+function tempoSeconds(clock,tick,local=false){
+ if(tick<0)return tick*60/clock.rows[0].value/PPQ;
+ let cycles=0;if(clock.loop&&!local){cycles=Math.floor(tick/clock.loop);tick-=cycles*clock.loop}const a=tempoSegment(clock.rows,tick,'tick');return cycles*clock.loopSeconds+a.seconds+(tick-a.tick)*60/a.value/PPQ;
+}
+function tempoTick(clock,seconds){
+ if(seconds<0)return seconds*clock.rows[0].value*PPQ/60;
+ let cycles=0;if(clock.loop){cycles=Math.floor(seconds/clock.loopSeconds);seconds-=cycles*clock.loopSeconds}const a=tempoSegment(clock.rows,seconds,'seconds');return cycles*clock.loop+a.tick+(seconds-a.seconds)*a.value*PPQ/60;
+}
+function tempoBpm(clock,tick){if(clock.loop&&tick>=0){tick%=clock.loop;if(clock.loop-tick<1e-7)tick=0}return tempoSegment(clock.rows,Math.max(0,tick)+1e-7,'tick').value}
+function putTempoPoint(project,tick,value){
+ tick=Math.round(clamp(tick,0,TEMPO_TICK_LIMIT));value=Math.round(clamp(value,40,220));const points=[...(project.tempo||[]).filter(p=>p.tick!==tick),{tick,value}].sort((a,b)=>a.tick-b.tick);
+ return normalizeVolume(points,TEMPO_TICK_LIMIT,220,40);
+}
+Object.assign(U808,{BEND_CENTER,BEND_MAX,TEMPO_TICK_LIMIT,automationMaximum,bendSemitones,startingTempo,makeTempoClock,tempoSeconds,tempoTick,tempoBpm,putTempoPoint});
 function nextName(prefix,rows,key='name'){const used=new Set(rows.filter(Boolean).map(r=>r[key]));let n=1;while(used.has(prefix+' '+n))n++;return prefix+' '+n}
 function voicePatch(x){const p=normalizePatch(x);p.extra=Object.fromEntries(Object.entries(SOUND_EXTRA).map(([k,v])=>[k,Math.round(clamp(x.extra?.[k]??v,0,({wave:5,oscTune:48,lfoTarget:2,filterType:3,fmRatio:800})[k]??1000))]));if(Object.hasOwn(x,'design'))p.design=normalizeDesign(x.design);return p}
 function effects(x){return Object.fromEntries(Object.entries(FX3).map(([k,v])=>[k,Math.round(clamp(x?.[k]??v,0,({driveType:4,delayTime:7,reverbSize:4})[k]??1000))]))}
@@ -96,9 +121,11 @@ function normalizeProject(x){
  if(!x||![3,4].includes(x.v)||!Array.isArray(x.instruments)||x.instruments.length!==64||!Array.isArray(x.sequences)||!x.sequences.length||x.sequences.length>64||!Array.isArray(x.arrangement)||x.arrangement.length>256)throw Error('Unsupported song');
  const p={v:4,title:textLimit(x.title||'Song 1',64),bpm:Math.round(clamp(x.bpm,40,220)),master:Math.round(clamp(x.master??760,0,1000)),meter:{beats:Math.round(clamp(x.meter?.beats??4,1,12)),unit:x.meter?.unit===8?8:4},countIn:x.countIn?1:0,click:['off','rec','on'].includes(x.click)?x.click:'rec',clickLevel:Math.round(clamp(x.clickLevel??720,0,1000)),instruments:x.instruments.map(i=>i?soundFrom(i):null),sequences:[],arrangement:[]},ids=new Set;let count=0;
  const validId=id=>typeof id==='string'&&/^[a-zA-Z0-9_-]{1,64}$/.test(id);
+ if(Object.hasOwn(x,'tempo'))p.tempo=normalizeVolume(x.tempo,TEMPO_TICK_LIMIT,220,40);
  if(Object.hasOwn(x,'songUid')){if(!validId(x.songUid))throw Error('Invalid song identifier.');p.songUid=x.songUid}
  for(const q of x.sequences){if(!validId(q.id)||ids.has(q.id)||!Array.isArray(q.tracks)||q.tracks.length!==64)throw Error('Invalid sequence');ids.add(q.id);const seq={id:q.id,name:textLimit(q.name||'Seq '+(p.sequences.length+1),40),bars:Math.round(clamp(q.bars,1,128)),tracks:[]},trackIds=new Set;
   seq.tracks=q.tracks.map((t,n)=>{if(!t)return null;if(!validId(t.id)||trackIds.has(t.id)||!Array.isArray(t.events)||t.events.length>1024)throw Error('Invalid track');trackIds.add(t.id);const track={id:t.id,name:textLimit(t.name||'Track '+(n+1),40),instrument:t.instrument===null?null:Math.round(clamp(t.instrument,0,63)),quantize:QUANTIZE.includes(t.quantize)?t.quantize:240,swing:Math.round(clamp(t.swing,50,75)),level:Math.round(clamp(t.level??850,0,1000)),pan:Math.round(clamp(t.pan??500,0,1000)),mute:!!t.mute,solo:!!t.solo,fx:effects(t.fx),events:[]},noteIds=new Set;if(track.instrument!==null&&!p.instruments[track.instrument])throw Error('A track selects a missing instrument');
+   if(Object.hasOwn(t,'bendRange')){if(!Number.isInteger(t.bendRange)||t.bendRange<1||t.bendRange>24)throw Error('Pitch bend range must be 1–24 semitones.');track.bendRange=t.bendRange}
    if(Object.hasOwn(t,'plugins'))track.plugins=wamChain(t.plugins);
    if(Object.hasOwn(t,'volume'))track.volume=normalizeVolume(t.volume,sequenceTicks(p,seq));
    if(Object.hasOwn(t,'automation'))track.automation=normalizeAutomation(t.automation,sequenceTicks(p,seq),p.instruments);
@@ -107,7 +134,7 @@ function normalizeProject(x){
  }
  const clipIds=new Set;for(const c of x.arrangement){if(!validId(c.id)||clipIds.has(c.id)||!ids.has(c.seq))throw Error('Invalid arrangement');clipIds.add(c.id);p.arrangement.push({id:c.id,seq:c.seq,repeats:Math.round(clamp(c.repeats,1,99))})}
  if(Object.hasOwn(x,'lineage'))p.lineage=normalizeLineage(x.lineage);
- const autoPoints=p.sequences.reduce((n,q)=>n+q.tracks.reduce((n,t)=>n+(t?.automation||[]).reduce((n,a)=>n+a.points.length,0),0),0);if(autoPoints>16384)throw Error('This song exceeds the automation point limit');
+ const autoPoints=p.sequences.reduce((n,q)=>n+q.tracks.reduce((n,t)=>n+(t?.automation||[]).reduce((n,a)=>n+a.points.length,0),0),0);if(autoPoints+(p.tempo?.length||0)>16384)throw Error('This song exceeds the automation point limit');
  if(count>16384||unescape(encodeURIComponent(JSON.stringify(p))).length>1048576)throw Error('This song exceeds the note or storage limit');return p;
 }
 function copyTrack(t,name){const next=copy(t);next.id=projectId('track');next.name=name;next.events.forEach(e=>e.id=projectId('note'));return next}

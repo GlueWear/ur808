@@ -322,13 +322,17 @@
 ++  track-volume
   |=  [j=json limit=@ud]
   ^-  ?
+  (bounded-points j limit 0 1.000)
+++  bounded-points
+  |=  [j=json limit=@ud low=@ud high=@ud]
+  ^-  ?
   =/  points  (arr j 0 1.024)
   =/  previous=(unit @ud)  ~
   |-
   ?~  points  %.y
   ?>  (object i.points ~['tick' 'value'])
   =/  tick  (integer (field i.points 'tick') 0 limit)
-  =/  value  (integer (field i.points 'value') 0 1.000)
+  =/  value  (integer (field i.points 'value') low high)
   ?>  ?~(previous %.y (gth tick u.previous))
   $(points t.points, previous [~ tick])
 ++  track-automation
@@ -345,8 +349,10 @@
   =/  target  (text (field a 'target') 16)
   ?>  ?=(^ (find ~[target] ~['track' 'instrument' 'pad']))
   =/  param  (text (field a 'param') 1.024)
-  ?>  |(?=(^ (find ~[param] ~['tone' 'drive' 'pan' 'echo' 'space'])) ?=(^ (wam-parameter param)))
-  =/  base  (integer (field a 'base') 0 1.000)
+  ?>  |(?=(^ (find ~[param] ~['tone' 'drive' 'pan' 'echo' 'space' 'pitchBend'])) ?=(^ (wam-parameter param)))
+  ?>  |(!=(param 'pitchBend') =(target 'track'))
+  =/  ceiling  ?:(=(param 'pitchBend') 16.383 1.000)
+  =/  base  (integer (field a 'base') 0 ceiling)
   =/  inst  (field a 'inst')
   =/  pad  (field a 'pad')
   ?>  ?:  =(target 'track')
@@ -359,7 +365,7 @@
       =(pad ~)
   =/  points  (field a 'points')
   ?>  ?=(^ (arr points 1 1.024))
-  ?>  (track-volume points limit)
+  ?>  (bounded-points points limit 0 ceiling)
   =/  key  (en:json:html a(p (~(del by (~(del by (~(del by p.a) 'points')) 'base')) 'v')))
   ?>  !(~(has in keys) key)
   $(rows t.rows, keys (~(put in keys) key))
@@ -368,7 +374,8 @@
   ^-  ?
   ?:  =(j ~)  %.y
   ?>  ?=(%o -.j)
-  ?>  (object j(p (~(del by (~(del by (~(del by p.j) 'volume')) 'automation')) 'plugins')) ~['id' 'name' 'instrument' 'quantize' 'swing' 'level' 'pan' 'mute' 'solo' 'fx' 'events'])
+  ?>  (object j(p (~(del by (~(del by (~(del by (~(del by p.j) 'volume')) 'automation')) 'plugins')) 'bendRange')) ~['id' 'name' 'instrument' 'quantize' 'swing' 'level' 'pan' 'mute' 'solo' 'fx' 'events'])
+  ?>  ?:((~(has by p.j) 'bendRange') (lte (integer (field j 'bendRange') 1 24) 24) %.y)
   ?>  ?:((~(has by p.j) 'plugins') (wam-chain (field j 'plugins')) %.y)
   ?>  ?:((~(has by p.j) 'volume') (track-volume (field j 'volume') limit) %.y)
   ?>  ?:((~(has by p.j) 'automation') (track-automation (field j 'automation') sounds limit) %.y)
@@ -428,9 +435,10 @@
   ^-  json
   ?>  (lte (met 3 (en:json:html j)) 1.048.576)
   ?>  ?=(%o -.j)
-  ?>  (object j(p (~(del by (~(del by p.j) 'lineage')) 'songUid')) ~['v' 'title' 'bpm' 'master' 'meter' 'countIn' 'click' 'clickLevel' 'instruments' 'sequences' 'arrangement'])
+  ?>  (object j(p (~(del by (~(del by (~(del by p.j) 'lineage')) 'songUid')) 'tempo')) ~['v' 'title' 'bpm' 'master' 'meter' 'countIn' 'click' 'clickLevel' 'instruments' 'sequences' 'arrangement'])
   ?>  ?:((~(has by p.j) 'lineage') (lineage-check (field j 'lineage')) %.y)
   ?>  ?:((~(has by p.j) 'songUid') (key-ok (text (field j 'songUid') 64)) %.y)
+  ?>  ?:((~(has by p.j) 'tempo') (bounded-points (field j 'tempo') 38.000.000.000 40 220) %.y)
   =/  v  (integer (field j 'v') 3 4)
   =/  title  (text (field j 'title') 256)
   =/  bpm  (integer (field j 'bpm') 40 220)
@@ -491,7 +499,7 @@
     %+  roll  (arr (field t 'automation') 0 64)
     |=  [a=json n=@ud]
     (add n (lent (arr (field a 'points') 1 1.024)))
-  ?>  (lte auto-count 16.384)
+  ?>  (lte (add auto-count ?:((~(has by p.j) 'tempo') (lent (arr (field j 'tempo') 0 1.024)) 0)) 16.384)
   j
 ++  preset-check
   |=  j=json

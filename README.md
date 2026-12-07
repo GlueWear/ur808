@@ -10,7 +10,7 @@ WAM 2 plug-ins can supply additional instruments and effects. Synth-101 and Simp
 
 ## Keyboard hardware interface
 
-The default front end is the metal keyboard design in version 0.14.2. It uses the existing synthesis, recording, Piano Roll, plug-in and sharing engines.
+The default front end is the metal keyboard design in version 0.15.4. It uses the existing synthesis, recording, Piano Roll, plug-in and sharing engines.
 
 | Keys | Action |
 | --- | --- |
@@ -21,18 +21,28 @@ The default front end is the metal keyboard design in version 0.14.2. It uses th
 | Control alone, or Ctrl/Command+Z | Undo |
 | Up / Down | Select pad bank A–D |
 | Left / Right | Select the previous / next existing track |
-| Q–I / O / P | Select an instrument / previous eight-slot bank / next eight-slot bank |
+| Q–I / O / P | Select one of the eight tracks shown under TRACKS / previous eight tracks / next eight tracks |
 | 1–4 | The functions beneath the LCD |
-| 6 / 7 / 8 | Solo / metronome settings / Track Mute |
+| 5 / 6 / 7 | Track Mute / Solo / metronome settings |
 | 9 / 0 / − | Main / Save song / Library |
 | + / Shift+− / tempo wheel | Increase / decrease tempo |
 | Alt + arrows in Piano Roll | Nudge selected notes; add Shift for bars or octaves |
 
-O/P stop at the first and last instrument banks. Moving between tracks selects the matching group of eight quick keys.
+Q–I, the TRACKS buttons and Left/Right all move between the same tracks; none of them changes a track's instrument. A letter past the last track opens the instrument list, and loading a sound adds the next track there; closing the list adds nothing. O/P stop at the first page and at the page holding the next new track. Moving between tracks shows their page. Tracks stay numbered in order: new and duplicated tracks go after the last one, and deleting a track moves the tracks after it up one number.
 
-The number row handles commands, the Q row selects instruments, and the A/Z rows play pads. Text fields retain ordinary typing. The fifth command position is unused.
+Arrow keys keep navigating tracks and pad banks after using the pitch wheel or song timeline. Track navigation stops at the first and last existing tracks in the sequence shown on screen, preserves the current view and leaves playback running. Space and Play/Stop stop active playback from any view. Click the song ruler to seek; Shift+Left/Right moves a selected arrangement placement.
+
+The number row handles commands, the Q row selects tracks, and the A/Z rows play pads. Text fields retain ordinary typing. 8 is unused, and Escape has no panel binding. A mouse or touch press leaves no keyboard focus on panel buttons or knobs, so Enter and the arrows keep their keyboard meaning; a knob reached with Tab still takes the arrows.
 
 Modifier shortcuts act on a standalone tap; typing, shortcuts, pointer gestures and focused controls retain their normal behavior. The on-screen controls also work with a mouse or touch. Space supplies Stop; there is no dedicated Stop key.
+
+## Tempo and pitch bend
+
+The spring-return pitch wheel beside Pad Bank bends the current track, including held notes. Its range is adjustable from ±1 to ±24 semitones; new tracks start at ±2. Arm AUTOMATION while playing to record bends. Piano Roll's PITCH BEND lane lets you draw or clear the curve. Tracks that share an instrument keep independent bends.
+
+MAP beside Tempo opens the song's tempo map. Set changes at a bar and beat, or arm AUTOMATION and move the tempo knob during playback. Each BPM holds until the next change, and the entire song follows it. Sequence playback loops the part of the map within that sequence's length. Song playback uses the full map on the arrangement timeline. Changes, bends and bend ranges travel in song files and Pals shares.
+
+Bends use 14-bit MIDI values. External WAM instruments receive MIDI pitch-bend and bend-range messages; Synth-101 uses a host adapter for its oscillators. MIDI device connectivity and MIDI file import/export remain separate features.
 
 ## Source layout
 
@@ -62,6 +72,7 @@ Model checks run directly with Node:
 node tests/model-v3.test.mjs
 node tests/automation-model.test.mjs
 node tests/fx-automation-model.test.mjs
+node tests/tempo-bend-model.test.mjs
 ```
 
 Native checks require a compatible Vere executable with `eval` support. Set `UR808_VERE` if it is not available as `vere` on PATH:
@@ -69,6 +80,7 @@ Native checks require a compatible Vere executable with `eval` support. Set `UR8
 ```sh
 export UR808_VERE=/path/to/vere
 node tests/backend.test.mjs
+node tests/tempo-bend-native.test.mjs
 node tests/bundled-song-native.test.mjs
 ```
 
@@ -82,6 +94,8 @@ Then run browser tests **one at a time** in another terminal. The bundled-song b
 
 ```sh
 node tests/hardware.test.mjs
+node tests/arrow-navigation.test.mjs
+node tests/tempo-bend.test.mjs
 node tests/sharing-status.test.mjs
 node tests/library-playback-layout.test.mjs
 node tests/bundled-song-browser.test.mjs

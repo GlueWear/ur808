@@ -2,14 +2,14 @@
 SoundEngine.prototype.effectOverride=function(track,a){return this.effectOverrides?.get(track)?.get(automationKey(a))};
 SoundEngine.prototype.effectAutomationKeys=function(control){
  const keys=new Set;if(!control?.track)return keys;const same=a=>a.target===control.target&&a.inst===control.inst&&a.pad===control.pad;
- if(this.running)for(const a of control.track.automation||[])if(same(a)&&!(a.target==='pad'&&a.param==='pan'))keys.add(a.param);
- for(const a of this.effectOverrides?.get(control.track)?.values()||[])if(same(a)&&!(a.target==='pad'&&a.param==='pan'))keys.add(a.param);return keys;
+ if(this.running)for(const a of control.track.automation||[])if(a.param!=='pitchBend'&&same(a)&&!(a.target==='pad'&&a.param==='pan'))keys.add(a.param);
+ for(const a of this.effectOverrides?.get(control.track)?.values()||[])if(a.param!=='pitchBend'&&same(a)&&!(a.target==='pad'&&a.param==='pan'))keys.add(a.param);return keys;
 };
 SoundEngine.prototype.hasPadEffectAutomation=function(track,inst,pad){return(track?.automation||[]).some(a=>a.target==='pad'&&a.inst===inst&&a.pad===pad&&a.param!=='pan')||[...this.effectOverrides?.get(track)?.values()||[]].some(a=>a.target==='pad'&&a.inst===inst&&a.pad===pad&&a.param!=='pan')};
 SoundEngine.prototype.effectBindings=function(b,param){
  if(b.nativeDisabled&&param!=='pan')return[];
  if(param==='tone')return[{param:b.filter.frequency,map:v=>Math.min(this.ctx.sampleRate*.45,180+(v/1000)**2*20000)}];
- if(param==='pan')return[{param:b.panner.pan,map:v=>(v-500)/500}];
+ if(param==='pan')return[{param:b.panner.pan,map:v=>(v-500)/500},...[...(b.sends?.values()||[])].flatMap(w=>[{param:w.left.gain,map:v=>this.reverbBalance((v-500)/500)[0]},{param:w.right.gain,map:v=>this.reverbBalance((v-500)/500)[1]}])];
  if(param==='echo')return b.wet?[{param:b.wet.gain,map:v=>v/1000*.65}]:[];
  if(param==='space')return b.reverb?[{param:b.reverb.gain,map:v=>v/1000*.65}]:[];
  if(param==='drive'&&b.autoDrive)return this.driveBindings(b);return[];
@@ -50,7 +50,7 @@ SoundEngine.prototype.scheduleEffectAutomation=function(from,to){
  try{
   const s=this.getSession(),lo=this.tickAt(from),hi=this.tickAt(to),windows=this.running?(this.playMode==='song'?this.plan.filter(w=>w.end>lo&&w.start<hi):[{seq:this.currentSequence(),start:0,end:Infinity}]):[];
   for(const win of windows)for(const track of win.seq.tracks){if(!track)continue;const rows=new Map((track.automation||[]).map(a=>[automationKey(a),a]));for(const a of this.effectOverrides?.get(track)?.values()||[])rows.set(automationKey(a),a);
-   for(const a of rows.values()){if(a.target==='pad'&&a.param==='pan')continue;for(const monitor of [false,true]){const key=(a.target==='track'?'t':a.target==='instrument'?'i'+a.inst+':':'p'+a.inst+':'+a.pad+':')+this.trackKey(track)+(monitor?':monitor':'');if(monitor&&!this.buses.has(key))continue;const b=this.effectBus(track,a,monitor);if(b)for(const binding of this.effectBindings(b,a.param))this.scheduleEffectBinding(binding,track,a,win,from,to,b.autoEpoch)}}
+   for(const a of rows.values()){if(a.param==='pitchBend'||a.target==='pad'&&a.param==='pan')continue;for(const monitor of [false,true]){const key=(a.target==='track'?'t':a.target==='instrument'?'i'+a.inst+':':'p'+a.inst+':'+a.pad+':')+this.trackKey(track)+(monitor?':monitor':'');if(monitor&&!this.buses.has(key))continue;const b=this.effectBus(track,a,monitor);if(b)for(const binding of this.effectBindings(b,a.param))this.scheduleEffectBinding(binding,track,a,win,from,to,b.autoEpoch)}}
    for(const voice of this.voices)if(voice.track===track)this.schedulePadPan(voice,from,to,win);
   }
   if(!this.running)for(const [track,rows]of this.effectOverrides||[])for(const a of rows.values()){

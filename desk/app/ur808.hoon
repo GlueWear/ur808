@@ -74,7 +74,7 @@
   s(songs (~(put by songs.s) id:ub demo), bundled (~(put in bundled.s) id:ub))
 ++  manifest
   ^-  @t
-  '{"noltbookVersion":"365K","version":"0.12.14","title":"ur-808","summary":"A procedural drum machine and synthesizer. Make a beat, borrow a sound, share a song.","permissions":["media"],"launch":{"href":"/apps/ur808","target":"embedded","width":1000,"height":900,"media":true},"artifact":{"label":"ur-808","href":"/apps/ur808","width":760,"height":760,"media":true},"actions":[{"id":"open","kind":"open","label":"Play ur-808","description":"Open your drum machine.","href":"/apps/ur808","target":"embedded","width":1000,"height":900,"media":true}]}'
+  '{"noltbookVersion":"365K","version":"0.15.4","title":"ur-808","summary":"A procedural drum machine and synthesizer. Make a beat, borrow a sound, share a song.","permissions":["media"],"launch":{"href":"/apps/ur808","target":"embedded","width":1000,"height":900,"media":true},"artifact":{"label":"ur-808","href":"/apps/ur808","width":760,"height":760,"media":true},"actions":[{"id":"open","kind":"open","label":"Play ur-808","description":"Open your drum machine.","href":"/apps/ur808","target":"embedded","width":1000,"height":900,"media":true}]}'
 ++  ui
   |=  j=json
   ^-  card

@@ -98,7 +98,7 @@ function renderPals(root){
 }
 function palSongIsActive(host,id){const pending=S.pendingPreview;return!!(pending?.host===host&&pending.id===id&&pending.purpose==='listen'&&pending.autoPlay||!S.preview?.local&&S.preview?.author===host&&S.preview.id===id&&LIB.previewStarted&&!LIB.previewEnded)}
 function previewDuration(){return S.preview?(S.session.arrangement.length?(songPlan(S.session).at(-1)?.end||0):sequenceTicks(S.session,sequence())):0}
-function libraryTime(ticks){const seconds=Math.max(0,Math.floor(ticks*60/S.session.bpm/PPQ));return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')}
+function libraryTime(ticks){const seconds=Math.max(0,Math.floor(tempoSeconds(makeTempoClock(S.session),ticks)));return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')}
 function librarySongProgress(title,cls){const box=el('div','song-playback-progress '+cls),time=el('output'),bar=el('progress');bar.max=1;bar.value=0;bar.setAttribute('aria-label',title+' playback progress');box.append(time,bar);box.hidden=true;return box}
 function renderSongProgress(box,current,pending,label,position){box.hidden=!current&&!pending;if(box.hidden)return;const loading=pending||current&&wamHost.loading&&!audio.running;box.querySelector('output').textContent=loading?'LOADING…':(audio.running?'':LIB.previewEnded?'FINISHED · ':LIB.previewStarted?'PAUSED · ':'')+label;box.querySelector('progress').value=current?position:0}
 function renderLibraryPlayback(){

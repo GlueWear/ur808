@@ -1,0 +1,30 @@
+/* Expression controls share the old bank panel's right edge. */
+.machine .hardware-performance{grid-template-columns:minmax(0,1fr) 144px}
+.machine .performance-expression{grid-column:2;grid-row:2;display:grid;grid-template-columns:minmax(0,1fr) 54px;gap:10px;min-width:0;align-items:stretch}
+.machine .performance-expression>.keyboard-well{grid-column:auto;grid-row:auto;min-width:0}
+.machine .performance-expression #padBanks{width:56px;max-width:calc(100% - 10px)}
+.machine .performance-expression #padBanks .bank-light{gap:8px;padding:0 4px}
+.machine .pitch-module{display:grid;grid-template-rows:auto minmax(40px,1fr) 14px 20px;gap:6px;padding:8px 7px 7px;text-align:center;position:relative}
+.machine .pitch-label{font:500 10px/1.2 var(--sans);letter-spacing:.6px;color:#35402e}
+#pitchWheel{--bend:0;min-height:30px;position:relative;overflow:hidden;touch-action:none;user-select:none;cursor:ns-resize;border:1px solid #20271f;border-radius:4px;background:#252a25;box-shadow:inset 2px 1px 5px #000b,0 1px #e7e9d6}
+#pitchWheel[aria-disabled=true]{opacity:.5;cursor:default}
+.pitch-grip{position:absolute;inset:-40% 3px;background:linear-gradient(90deg,#1b201c,#57604e 26%,#606955 50%,#3a4336 82%,#1d251d);border-radius:40%;box-shadow:inset 1px 0 #737d62,inset -2px 0 #141b13;transform:translateY(calc(var(--bend)*-18%))}
+.pitch-grip:after{content:'';position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(0deg,transparent 0 5px,#161d1477 5px 7px,#a2ac8a77 7px 8px)}
+.pitch-center{position:absolute;left:3px;right:3px;top:50%;height:3px;background:#d39558;box-shadow:0 1px 2px #171c11;pointer-events:none}
+#pitchWheel:after{content:'';position:absolute;inset:0;background:linear-gradient(#111b 0,transparent 30%,transparent 65%,#111b);pointer-events:none}
+#pitchValue{font:10px/14px var(--mono);color:#253620;font-variant-numeric:tabular-nums}
+#pitchRange{appearance:none;width:100%;height:20px;padding:0;border:1px solid #66725b;border-radius:2px;background:#d3d7bc;color:#304326;font:10px var(--mono);text-align:center;cursor:pointer}
+.tempo-map-button{display:block;margin:4px 0 0;padding:2px 5px;border:1px solid #778069;border-radius:2px;background:linear-gradient(#dce0cc,#bac3a8);box-shadow:0 1px #617058;font:500 8px/1.2 var(--sans);letter-spacing:.3px;color:#35442c}
+.tempo-dialog{width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 28px);padding:22px;overflow:auto}
+.tempo-dialog .drawer-head{margin-bottom:15px}.tempo-base{display:flex;align-items:center;gap:9px;font:10px var(--mono);color:#425936}
+.tempo-dialog input{width:100%;min-width:0;border:1px solid #8c9f79;border-radius:3px;background:#e2e7ce;padding:8px;color:#334b2b;font:13px var(--mono)}
+.tempo-base input{width:74px}.tempo-explainer{font:10px/1.6 var(--mono);color:#5f7650;margin:14px 0}
+.tempo-point-form{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;align-items:end;margin-bottom:15px}.tempo-point-form label{display:grid;gap:6px;font:9px var(--label);letter-spacing:.5px}.tempo-point-form button{height:34px}
+.tempo-point-list{max-height:260px;overflow:auto;scrollbar-gutter:stable;border-top:1px solid #8fa37d;border-bottom:1px solid #8fa37d}
+.tempo-point-row{display:grid;grid-template-columns:minmax(0,1fr) 66px 30px;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #9fb08e55;font:10px var(--mono)}
+.tempo-position{padding:6px 0;text-align:left;border:0;background:none;color:#3d6132;font:10px var(--mono);cursor:pointer}.tempo-point-row .small-button{padding:4px;font-size:18px;line-height:20px}
+.tempo-footer{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:15px}.tempo-footer span{font:8px var(--mono);color:#69845c}
+@media(max-width:1000px){.machine .hardware-performance{grid-template-columns:minmax(0,1fr) 112px}.machine .performance-expression{grid-template-columns:minmax(0,1fr) 46px;gap:8px}.machine .performance-expression #padBanks{width:42px}.machine .pitch-module{padding-left:5px;padding-right:5px}}
+@media(max-width:600px){.machine .hardware-performance{grid-template-columns:minmax(0,1fr) 68px}.machine .performance-expression{grid-template-columns:32px 30px;gap:6px}.machine .performance-expression #padBanks{width:28px;max-width:none}.machine .performance-expression #padBanks .bank-light{padding:0 1px;gap:5px}.machine .pitch-module{padding:5px 3px;grid-template-rows:auto minmax(24px,1fr) 10px 15px;gap:4px}.machine .pitch-label{font-size:6.5px;letter-spacing:0}#pitchRange{font-size:7px;height:15px}#pitchValue{font-size:7px;line-height:10px}.pitch-grip{left:2px;right:2px}.pitch-center{left:2px;right:2px;height:2px}.tempo-map-button{font-size:6px;padding:2px 4px;margin:2px auto 0}.tempo-dialog{padding:15px}.tempo-point-form{gap:5px}.tempo-point-form input{padding:7px 4px;font-size:12px}.tempo-point-form button{padding:5px 8px}.tempo-footer span{font-size:6px}}
+
+@media(max-width:600px){.machine .header-tempo .dial-info{position:relative}.machine .header-tempo .tempo-map-button{position:absolute;top:calc(100% + 3px);left:50%;transform:translateX(-50%);margin:0}}

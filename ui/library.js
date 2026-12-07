@@ -57,7 +57,7 @@ $('soundGrid').addEventListener('keydown',e=>{
  else if(['ArrowLeft','ArrowRight','Backspace'].includes(e.key)){e.preventDefault();e.stopPropagation();if(!p)return;if(e.key==='ArrowRight'){if(isSoundFolder(p)&&!p.expanded)toggleSoundFolder(p,true);else if(rows[index+1]?.parent===p.id)selectBrowserSound(rows[index+1],false)}else if(isSoundFolder(p)&&p.expanded)toggleSoundFolder(p,false);else if(p.parent){const parent=rows.find(f=>f.id===p.parent);if(parent)selectBrowserSound(parent,false)}}
 });
 $('loadPlugin').onclick=()=>{if(S.preview||S.loadTarget?.pad!=null)return;openWamPicker('instrument',true)};
-$('newKit').onclick=()=>{const index=emptyHardwareSlot(S.loadTarget?.rackSlot);if(index<0){toast('The song holds 64 instruments.');return}rememberUndo();const i=makeSound();i.name=nextName('Drum Kit',S.session.instruments);S.session.instruments[index]=i;selectInstrument(index);$('browser').close();openEditor();changed()};
+$('newKit').onclick=()=>{const index=emptyHardwareSlot(S.loadTarget?.rackSlot);if(index<0){toast('The song holds 64 instruments.');return}rememberUndo();const i=makeSound();i.name=nextName('Drum Kit',S.session.instruments);S.session.instruments[index]=i;if(!track())ensureTrack();selectInstrument(index);$('browser').close();openEditor();changed()};
 
 let palCleanupVersion=0;
 function requestUnlisten(){const version=++palCleanupVersion;S.needsUnlisten=true;persist();if(S.link)ship.poke({unlisten:null}).then(()=>{if(version===palCleanupVersion&&(!S.preview||S.preview.local)&&!S.pendingPreview){S.needsUnlisten=false;persist()}}).catch(()=>{})}

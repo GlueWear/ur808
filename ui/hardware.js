@@ -1,14 +1,25 @@
 // Hardware shell only. Playback, patches, recording and persistence stay in the studio engine.
-const HW={project:null,sequence:null,lastTrack:-1,bank:0,lastInst:-2,rackKey:'',layoutKey:'',rack:[],modifiers:new Map(),keys:new Map()};
+const HW={project:null,sequence:null,lastTrack:-1,bank:0,pending:null,rackKey:'',layoutKey:'',rack:[],modifiers:new Map(),keys:new Map()};
 const HW_MODIFIERS={undo:'undo',record:'record',overdub:'overdub'};
 const INSTRUMENT_KEYS=[...'qwertyui'],INSTRUMENT_KEY_CODES=INSTRUMENT_KEYS.map(k=>'Key'+k.toUpperCase()),PAD_KEY_CODES=KEYS.map(k=>k===','?'Comma':'Key'+k.toUpperCase());
 function emptyHardwareSlot(preferred){return Number.isInteger(preferred)&&preferred>=0&&preferred<64&&!S.session.instruments[preferred]?preferred:S.session.instruments.findIndex(i=>!i)}
-function hardwareSlot(index){
- if(S.preview)return;
- if(S.session.instruments[index]){if(track()&&track().instrument!==index)rememberUndo();selectInstrument(index);return}
- openBrowser('instrument');S.loadTarget.rackSlot=index;
+// Q–I are the current page of eight tracks, counted in order. Choosing one only moves to that track; it never changes its instrument.
+function hardwareLastBank(){return Math.min(7,Math.floor(trackIndices().length/8))}
+function hardwareSlot(position){
+ const live=trackIndices();
+ if(position<live.length){selectTrack(live[position],false);return}
+ hardwareNewTrack();
 }
-function hardwareBank(direction=1){if(S.preview)return;const next=Math.max(0,Math.min(7,HW.bank+direction));if(next===HW.bank)return;HW.bank=next;HW.rackKey='';requestRender()}
+// A letter past the last track opens the instrument list for a new track after the last one. Closing the list without a sound adds nothing.
+function hardwareNewTrack(){editGuard(()=>{
+ if(sequence().tracks.findIndex(t=>!t)<0){toast('This sequence holds 64 tracks.');return}
+ if(packTracks())changed();
+ HW.pending={session:S.session,seq:S.seq,track:S.track,inst:S.inst,rollLayer:S.rollLayer};
+ finishAutomationRecording();releaseAll();S.take=null;S.track=trackIndices().length;S.trackBank=Math.floor(S.track/8);S.inst=-1;S.rollLayer=-1;requestRender();openBrowser('instrument');
+ if(!$('browser').open)hardwareCancelNewTrack();
+})}
+function hardwareCancelNewTrack(){const p=HW.pending;HW.pending=null;if(!p||track()||p.session!==S.session||p.seq!==S.seq)return;S.track=p.track;S.trackBank=Math.floor(p.track/8);S.inst=p.inst;S.rollLayer=p.rollLayer;requestRender();prepareSound()}
+function hardwareBank(direction=1){const next=Math.max(0,Math.min(hardwareLastBank(),HW.bank+direction));if(next===HW.bank)return;HW.bank=next;HW.rackKey='';requestRender()}
 function hardwareArrow(key){
  if(key==='ArrowUp')selectBank((memory().bank+3)%4);
  if(key==='ArrowDown')selectBank((memory().bank+1)%4);
@@ -18,16 +29,16 @@ function hardwareArrow(key){
 function renderHardware(){
  const notes=S.mode==='track',expanded=S.mode!=='sequence';
  $('performancePanel').hidden=expanded;$('instrumentRack').hidden=expanded;
- if(HW.project!==S.session||HW.sequence!==sequence().id||HW.lastTrack!==S.track){HW.project=S.session;HW.bank=Math.floor(S.track/8);HW.rackKey=''}
- else if(HW.lastInst!==S.inst&&S.inst>=0)HW.bank=Math.floor(S.inst/8);
- HW.sequence=sequence().id;HW.lastTrack=S.track;HW.lastInst=S.inst;
- const items=S.session.instruments.slice(HW.bank*8,HW.bank*8+8),key=JSON.stringify([HW.bank,S.inst,!!S.preview,items.map(i=>i?[i.name,i.kind,i.mode,!!i.wam]:null)]);
+ const live=trackIndices(),at=live.includes(S.track)?live.indexOf(S.track):live.length,last=hardwareLastBank();
+ if(HW.project!==S.session||HW.sequence!==sequence().id||HW.lastTrack!==S.track){HW.project=S.session;HW.bank=Math.floor(Math.min(at,63)/8);HW.rackKey=''}
+ HW.bank=Math.min(HW.bank,last);HW.sequence=sequence().id;HW.lastTrack=S.track;
+ const items=Array.from({length:8},(_,n)=>{const index=live[HW.bank*8+n],t=index==null?null:sequence().tracks[index];return t?{index,name:t.name,sound:S.session.instruments[t.instrument]?.name||'NO INSTRUMENT'}:null}),key=JSON.stringify([HW.bank,S.track,!!S.preview,items]);
  if(key!==HW.rackKey){
   HW.rackKey=key;
-  HW.rack.forEach((r,n)=>{const index=HW.bank*8+n,i=items[n],key=INSTRUMENT_KEYS[n].toUpperCase();r.button.dataset.instrument=index;r.button.classList.toggle('selected',S.inst===index);r.button.classList.toggle('empty',!i);r.button.setAttribute('aria-pressed',S.inst===index);r.button.disabled=!!S.preview;r.button.setAttribute('aria-label','Instrument '+(index+1)+': '+(i?.name||'Empty slot'));r.button.title=(i?.name||'Load instrument')+' · '+key;r.button.setAttribute('aria-keyshortcuts',key);r.name.textContent=i?.name||'Empty';r.kind.textContent=!i?'LOAD SOUND':i.wam?'PLUG-IN':i.kind==='kit'?'DRUM KIT':i.mode==='mono'?'MONO SYNTH':'POLY SYNTH'});
-  const range=bank=>String(bank*8+1).padStart(2,'0')+'–'+String(bank*8+8).padStart(2,'0');$('rackRange').textContent=range(HW.bank);$('rackBankPreviousLabel').textContent=HW.bank>0?'‹ '+range(HW.bank-1):'‹ BACK';$('rackBankLabel').textContent=HW.bank<7?range(HW.bank+1)+' ›':'NEXT ›';
+  HW.rack.forEach((r,n)=>{const position=HW.bank*8+n,t=items[n],key=INSTRUMENT_KEYS[n].toUpperCase(),on=!!t&&t.index===S.track;if(t)r.button.dataset.track=t.index;else delete r.button.dataset.track;r.button.classList.toggle('selected',on);r.button.classList.toggle('empty',!t);r.button.setAttribute('aria-pressed',on);r.button.disabled=!!S.preview&&!t;r.button.setAttribute('aria-label','Track '+(position+1)+': '+(t?t.name+', '+t.sound:'empty, load an instrument for a new track'));r.button.title=(t?t.name+' · '+t.sound:'New track')+' · '+key;r.button.setAttribute('aria-keyshortcuts',key);r.name.textContent=t?t.name:'Empty';r.kind.textContent=t?t.sound:'NEW TRACK'});
+  const range=bank=>String(bank*8+1).padStart(2,'0')+'–'+String(bank*8+8).padStart(2,'0');$('rackRange').textContent=range(HW.bank);$('rackBankPreviousLabel').textContent=HW.bank>0?'‹ '+range(HW.bank-1):'‹ BACK';$('rackBankLabel').textContent=HW.bank<last?range(HW.bank+1)+' ›':'NEXT ›';
  }
- $('rackBankPrevious').disabled=!!S.preview||HW.bank===0;$('rackBank').disabled=!!S.preview||HW.bank===7;
+ $('rackBankPrevious').disabled=HW.bank===0;$('rackBank').disabled=HW.bank>=last;
  $('trackLeft').disabled=$('previousTrack').disabled;$('trackRight').disabled=$('nextTrack').disabled;
  $('undo').disabled=!!S.preview||!history.length;
  for(const [id,on]of [['muteTrack',!!track()?.mute],['soloTrack',!!track()?.solo],['click',S.session.click!=='off']]){const lamp=$(id).querySelector('.led');if(lamp)lamp.classList.toggle('on',on)}
@@ -81,10 +92,9 @@ addEventListener('keydown',e=>{
  if(modal&&![$('browser'),$('modulationDialog')].includes(modal))return;
  if((e.ctrlKey||e.metaKey)&&e.code==='KeyZ'){e.preventDefault();if(!e.repeat)undo();return}
  if(e.ctrlKey||e.metaKey||e.altKey||hardwareModifier(e))return;
- if(!modal&&e.key==='Escape'){goMain();return}
- if(!modal&&!e.shiftKey&&/^Digit[6-8]$/.test(e.code)){e.preventDefault();if(!e.repeat)$({Digit6:'soloTrack',Digit7:'click',Digit8:'muteTrack'}[e.code]).click();return}
+ if(!modal&&!e.shiftKey&&/^Digit[5-7]$/.test(e.code)){e.preventDefault();if(!e.repeat)$({Digit5:'muteTrack',Digit6:'soloTrack',Digit7:'click'}[e.code]).click();return}
  if(!modal&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){
-  if(e.target instanceof Element&&e.target.closest('input,select,textarea,[role=slider]'))return;
+  if(e.target instanceof Element&&e.target.closest('input,select,textarea,[role=slider]')&&!e.target.closest('#pitchWheel'))return;
   e.preventDefault();const b=document.querySelector('[data-arrow="'+e.key+'"]');if(!b.disabled)b.classList.add('held');if(!e.repeat)hardwareArrow(e.key);return;
  }
  if(!modal&&['[',']'].includes(e.key)){e.preventDefault();if(!e.repeat)walkTrack(e.key==='['?-1:1);return}
@@ -100,3 +110,8 @@ function releaseHardwareKeys(){cancelHardwareModifiers();HW.keys.clear();for(con
 addEventListener('blur',releaseHardwareKeys);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){releaseHardwareKeys();releaseAll()}});
 addEventListener('resize',()=>requestAnimationFrame(()=>hardwareLayout(true)));
+$('browser').addEventListener('close',hardwareCancelNewTrack);
+// A mouse or touch press on a panel button leaves no keyboard focus behind, so Enter cannot fire it again and arrows stay with tracks.
+// A dialog opened from that press hands focus back to the button when it closes, so blur it then too.
+addEventListener('click',e=>{const b=e.target instanceof Element?e.target.closest('#device button'):null;if(!b)return;HW.pressed=null;if(!e.detail)return;if(document.activeElement===b)b.blur();else HW.pressed=b});
+addEventListener('close',()=>{if(document.querySelector('dialog[open]'))return;if(HW.pressed&&document.activeElement===HW.pressed)HW.pressed.blur();HW.pressed=null},true);

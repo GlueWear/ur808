@@ -3,15 +3,17 @@ const LIB_HELP=[
   ['A S D F G H J K / Z X C V B N M ,','Play the 16 pads. The current A–D bank also plays while editing a sound.'],
   ['Space / Play','Start or stop the sequence. In Library, Space plays or pauses the song preview. Text fields keep normal typing.'],
   ['REC / OVERDUB','REC replaces the selected track when its take starts; later passes overdub. OVERDUB adds notes and can add another instrument.'],
-  ['AUTOMATION','Press the dot-marked AUTOMATION transport button, play, then move an outlined control in the Effects editor: CUTOFF, DRIVE, PAN, ECHO or REVERB. Track Pan on MAIN also records. The chosen Whole Instrument, One Pad or Track Effects target belongs to this track and sequence. Only the time you touch a control is overwritten; notes and preset settings stay intact. Releasing a control returns to its curve. Stop disarms; Undo restores one loop pass.'],
+  ['AUTOMATION','Press the dot-marked AUTOMATION transport button, play, then move an outlined control in the Effects editor: CUTOFF, DRIVE, PAN, ECHO or REVERB. Track Pan, the pitch wheel and the Tempo knob on MAIN also record. The chosen Whole Instrument, One Pad or Track Effects target belongs to this track and sequence. Only the time you touch a control is overwritten; notes and preset settings stay intact. Releasing a control returns to its curve. Stop disarms; Undo restores one loop pass.'],
   ['↑ / ↓ / A–D lights','Previous or next pad bank; click an indicator to choose it directly.'],
-  ['Q–I / O / P','Select an instrument in the current eight-slot rack bank. O goes to the previous set; P goes to the next. Navigation stops at the first and last sets. Moving between tracks brings up the matching group of eight quick keys, even when tracks share an instrument.'],
+  ['Q–I / O / P','Go to one of the eight tracks shown under TRACKS. A letter past the last track opens the instrument list; loading a sound adds the next track there, and closing the list adds nothing. O and P show the previous or next eight tracks. Moving between tracks brings up their page.'],
   ['Command / Option','Tap Command alone for Record; tap Option or Alt alone for Overdub. Modifier combinations keep their normal behavior.'],
   ['Control / Ctrl+Z / Command+Z','Tap Control alone or use the usual shortcut to Undo.'],
   ['← / → / [ / ]','Previous or next existing track.'],
-  ['6 / 7 / 8','Solo, metronome settings and Track Mute beneath the track arrows.'],
+  ['5 / 6 / 7','Track Mute and Solo beneath the track arrows, then metronome settings. Mute and Solo turn red when on.'],
   ['9 / 0 / −','Main, Save song and Library.'],
   ['+ / Shift+− / tempo wheel','Change the global tempo.'],
+  ['Pitch wheel','Drag the wheel beside Pad Bank to bend held notes on the current track. Releasing returns it to center. The ± selector sets a range from 1 to 24 semitones. Arm AUTOMATION to record bends; PITCH BEND in Piano Roll draws or clears them. Tracks sharing an instrument bend independently.'],
+  ['Tempo MAP','MAP beside the Tempo knob or TEMPO MAP in Song opens tempo changes. Set points at bars and beats; each tempo holds until the next. Starting Tempo also edits a point at the beginning. Arm AUTOMATION and play to record the Tempo knob. Song playback follows the full map; sequence playback loops the part inside its bars.'],
   ['MASTER / CLICK','MASTER changes the whole output. CLICK opens metronome mode, volume and count-in.'],
   ['1–4 / MAIN','The four keys follow the labels below the LCD. 4 opens Help on MAIN and returns to MAIN from another view or dialog.']
  ]],
@@ -25,14 +27,14 @@ const LIB_HELP=[
   ['Offline','Working edits and saves stay on this device and queue for your ship. Sharing saves that song first if needed. Unrelated queued items do not block it. Retry Sync keeps failed items available; Reconnect restores the ship connection.']
  ]],
  ['Files and My Sounds',[
-  ['Export song','Each saved song has an Export action for its complete .ur808 file: instruments, pad banks, synthesis, effects, sequences, tracks, notes, volume and effect curves, and arrangement. Save your latest edits first.'],
+  ['Export song','Each saved song has an Export action for its complete .ur808 file: instruments, pad banks, synthesis, effects, sequences, tracks, notes, volume, pitch bends, effect curves, tempo changes, and arrangement. Save your latest edits first.'],
   ['Export instrument','In My Sounds, Export Instrument downloads the named current instrument and all four pad banks. A saved sound’s Export downloads that specific sound.'],
   ['Import song / instrument','Import Song is at the top of My Songs; Import Instrument is in My Sounds. Song files add private saved copies without replacing the current song. Choose Load when ready. Instrument files add to My Sounds. You can also drop one .ur808 file onto Library.'],
   ['My Sounds','Click a folder to open or close it. Click a sound to hear it, double-click or choose Load to use it. Browse All Instruments opens the full folder browser for factory sounds and folder management.'],
   ['Save sound','In the sound editor, Save Sound asks for a name and optional folder. Whole instruments and individual pad sounds remain distinct.']
  ]],
  ['Pals, borrowing and sharing',[
-  ['Share with pals','Save a song, then Share With Pals. The button turns green when sharing is confirmed; Make Private returns it to its neutral color. The selected song’s pending save finishes before sharing. Other queued saves do not block it. Only mutual, unblocked Noltbook pals can request it. Make Private stops sharing the original song.'],
+  ['Share with pals','Save a song, then Share With Pals. The button turns green and reads SHARED when sharing is confirmed; click SHARED again to make it private. The selected song’s pending save finishes before sharing. Other queued saves do not block it. Only mutual, unblocked Noltbook pals can request it. Making it private stops sharing the original song.'],
   ['Listen / Stop','Every shared song has Listen, Download and Borrow Sound. Listen relays note and sound settings into browser memory; the app retains no full preview in ship state or persistent browser storage. It does not save a Library song or audio. Listen changes to Stop. Stop, or closing Library, clears the preview and restores your working song. Space can pause and resume a preview.'],
   ['Download / credits','Download saves a new song straight into My Songs, including while listening. If a song with the same ID or name is already saved, Replace uses the downloaded version in that saved song; Keep Both makes a separate private copy; × cancels. A song ID stays with renamed or edited revisions, while separate copies get their own IDs. Replacing the open studio song updates it when listening stops. Credits preserve the ordered contributor list. Saving musical changes adds your ship; listening, renaming and copying do not.'],
   ['Borrow sound','Available directly on every shared song. Choose an instrument and either all its banks or one specific pad, then give it a name and folder. It saves to My Sounds without replacing the working song.'],
@@ -49,7 +51,7 @@ const LIB_HELP=[
  ]],
  ['Sequences and Piano Roll',[
   ['Song / Sequence / Track','Songs contain sequences; each sequence owns its tracks. Tracks refer to shared rack instruments and can contain notes from more than one instrument.'],
-  ['New / duplicate','New tracks and sequences start blank. Duplicate Track or Duplicate Sequence copies their notes, volume and effect curves.'],
+  ['New / duplicate','New tracks and sequences start blank. Duplicate Track or Duplicate Sequence copies their notes, volume and effect curves. New and duplicated tracks go after the last track; deleting a track moves the tracks after it up one number.'],
   ['Song timeline','Add whole named sequences, drag their blocks to reorder, set repeats or duplicate placements. Click the ruler to seek. FIT, zoom and FOLLOW navigate the arrangement. TIME SIG on the right of the LCD sequence row sets the meter for every sequence; Song view exposes the same setting.'],
   ['Piano Roll','SELECT drags a group selection. DRAW adds notes; Shift-drag selects while drawing. Note bodies move; end handles resize.'],
   ['Velocity / volume drawing','Choose VELOCITY or VOLUME in the lane below the grid. Click and drag across velocity stems to paint each note’s starting strength. VOLUME draws a continuous track-wide curve, including swells and fades during held notes. 100% keeps the track’s mix level; 0% silences it. The reset arrow clears the volume curve. One Undo restores a whole stroke. Mouse and touch both work.'],
